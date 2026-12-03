@@ -1,3 +1,5 @@
+As of 3 December 2026, the latest PHP 8.2 release is [PHP 8.2.36](https://www.php.net/archive/2026.php#2026-11-19-1), released on 19 November 2026. php.net hasn't released a PHP 8.2.37. If you want to know whether your servers run 8.2.36, I offer a [PHP patch and upgrade check](/app-security-review#php-patch-check).
+
 PHP 8.2 stops getting security fixes on 31 December 2026. On 19 November php.net shipped another security release for every supported version, a month after October's php2shell fixes. This is what I check on any PHP server, and what I'd do this week. If you run Laravel, the section for Laravel users near the end covers the extra checks.
 
 ## What was released on 19 November 2026?
