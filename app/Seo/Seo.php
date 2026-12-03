@@ -33,7 +33,7 @@ final class Seo
         $root = mb_rtrim((string) config('app.url'), '/');
         $path = mb_trim($path, '/');
 
-        return $path === '' ? $root : "{$root}/{$path}";
+        return $path === '' ? "{$root}/" : "{$root}/{$path}";
     }
 
     public static function canonical(): string
