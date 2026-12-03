@@ -8,10 +8,7 @@
 <article
     {{ $attributes->class('bg-panel relative overflow-hidden rounded-xl border border-zinc-900/10 dark:border-white/10') }}
 >
-    <div
-        class="relative h-18 overflow-hidden [mask-image:linear-gradient(to_bottom,#000,transparent)]"
-        aria-hidden="true"
-    >
+    <div class="relative h-18 overflow-hidden [mask-image:linear-gradient(to_bottom,#000,transparent)]">
         {{ $cover }}
     </div>
 

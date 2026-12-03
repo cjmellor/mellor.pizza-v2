@@ -34,7 +34,7 @@
                             <img
                                 class="size-full object-cover object-top"
                                 src="/images/portfolio/glowbreak.jpg"
-                                alt=""
+                                alt="Glowbreak banner art with a glowing paddle, a ball and rows of neon bricks"
                                 width="960"
                                 height="504"
                                 loading="lazy"
@@ -64,7 +64,10 @@
                         <div
                             class="absolute inset-0 bg-[radial-gradient(70%_160%_at_75%_0%,color-mix(in_oklab,var(--color-brand)_32%,transparent),transparent_65%)]"
                         ></div>
-                        <div class="absolute top-8 -right-6 -left-6 grid origin-top-left -rotate-3 grid-cols-7 gap-3">
+                        <div
+                            class="absolute top-8 -right-6 -left-6 grid origin-top-left -rotate-3 grid-cols-7 gap-3"
+                            aria-hidden="true"
+                        >
                             @foreach ([3, 2, 3, 2, 3, 2, 1] as $column => $tickets)
                                 <div class="flex flex-col gap-2">
                                     @for ($ticket = 0; $ticket < $tickets; $ticket++)
