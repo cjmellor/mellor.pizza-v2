@@ -66,7 +66,7 @@ final readonly class Project
             new self(
                 name: 'PoweredByRental',
                 description: 'A 3-month contract on a multi-tenant SaaS platform for UK equipment hire companies.',
-                testimonial: '',
+                testimonial: Testimonial::all()->firstWhere('company', 'PoweredByRental')->quote,
                 logo: asset('images/portfolio_logos/pbr.png'),
                 url: 'powered-by-rental.com',
                 featured: true,
