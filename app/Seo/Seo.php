@@ -21,7 +21,7 @@ final class Seo
     private const array LAST_MODIFIED = [
         'homepage' => '2026-11-20',
         'cv' => '2026-11-19',
-        'portfolio' => '2026-11-22',
+        'portfolio' => '2026-12-03',
         'services' => '2026-12-03',
         'services.laravel-php-contractor' => '2026-11-19',
         'services.app-rescue' => '2026-12-03',
