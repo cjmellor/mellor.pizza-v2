@@ -17,6 +17,20 @@ final class Seo
 
     private const array SERVICE_ROUTES = ['services', 'services.laravel-php-contractor', 'services.app-rescue', 'app-security-review'];
 
+    // Bump a page's date when its content changes. Deploys ship without .git and reset file mtimes, so neither can supply it.
+    private const array LAST_MODIFIED = [
+        'homepage' => '2026-11-20',
+        'cv' => '2026-11-19',
+        'portfolio' => '2026-11-22',
+        'services' => '2026-12-03',
+        'services.laravel-php-contractor' => '2026-11-19',
+        'services.app-rescue' => '2026-12-03',
+        'app-security-review' => '2026-11-19',
+        'contact' => '2026-11-19',
+        'privacy' => '2026-11-19',
+        'articles' => '2026-11-23',
+    ];
+
     /**
      * @return array{title: string, description: string}
      */
@@ -34,6 +48,17 @@ final class Seo
         $path = mb_trim($path, '/');
 
         return $path === '' ? "{$root}/" : "{$root}/{$path}";
+    }
+
+    public static function lastModified(string $routeName): ?string
+    {
+        $date = self::LAST_MODIFIED[$routeName] ?? null;
+
+        if ($routeName === 'articles') {
+            return max($date, Article::published()->max(fn (Article $article): string => $article->updatedAt->toDateString()));
+        }
+
+        return $date;
     }
 
     public static function canonical(): string

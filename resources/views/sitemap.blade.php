@@ -4,6 +4,9 @@
     @foreach (App\Seo\Seo::publicRouteNames() as $name)
         <url>
             <loc>{{ App\Seo\Seo::url(route($name, absolute: false)) }}</loc>
+            @if ($lastModified = App\Seo\Seo::lastModified($name))
+                <lastmod>{{ $lastModified }}</lastmod>
+            @endif
         </url>
     @endforeach
 

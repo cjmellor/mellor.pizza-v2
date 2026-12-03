@@ -19,3 +19,13 @@ it('uses the trailing-slash homepage URL in the canonical, Open Graph, JSON-LD a
         ->assertSee('<loc>https://mellor.pizza/</loc>', escape: false)
         ->assertDontSee('<loc>https://mellor.pizza</loc>', escape: false);
 });
+
+it('gives every sitemap URL a lastmod date', function () {
+    $sitemap = simplexml_load_string($this->get('/sitemap.xml')->assertOk()->getContent());
+
+    expect(count($sitemap->url))->toBeGreaterThan(10);
+
+    foreach ($sitemap->url as $url) {
+        expect((string) $url->lastmod)->toMatch('/^\d{4}-\d{2}-\d{2}/', "{$url->loc} has no lastmod");
+    }
+});
