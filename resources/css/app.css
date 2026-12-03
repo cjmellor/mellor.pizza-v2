@@ -143,6 +143,13 @@
     @apply text-body flex-1 rounded-lg bg-white px-5 py-4 text-sm/7 shadow-xs ring-1 ring-zinc-900/8 dark:bg-black/15 dark:ring-white/8;
 }
 
+@utility card-inset {
+    @apply rounded-(--flux-card-inset-radius) bg-white py-5 shadow-xs ring-1 ring-zinc-900/8 dark:bg-white/4 dark:shadow-none dark:ring-white/10;
+    margin-inline: calc(var(--spacing) - var(--flux-card-part-px));
+    margin-bottom: calc(var(--spacing) - var(--flux-card-part-py));
+    padding-inline: calc(var(--flux-card-part-px) - var(--spacing));
+}
+
 @utility lede {
     @apply text-ink-soft max-w-[62ch] text-lg/relaxed lg:text-xl/relaxed;
 }
