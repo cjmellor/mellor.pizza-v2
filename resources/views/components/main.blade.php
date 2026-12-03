@@ -178,7 +178,7 @@
 
             @if ($pbrTestimonial)
                 <x-slot:footer>
-                    <figure class="panel-body space-y-2">
+                    <figure class="card-inset space-y-2">
                         <blockquote class="italic">“{{ $pbrTestimonial->quote }}”</blockquote>
                         <figcaption>{{ $pbrTestimonial->name }}, {{ $pbrTestimonial->role }}, {{ $pbrTestimonial->company }}</figcaption>
                     </figure>
@@ -195,7 +195,7 @@
             I built features and fixes alongside Philo, working from his issues and shipping each change through his review.
 
             <x-slot:footer>
-                <figure class="panel-body space-y-2">
+                <figure class="card-inset space-y-2">
                     <blockquote class="italic">“{{ $appHive->testimonial }}”</blockquote>
                     <figcaption>Philo Hermans, Founder, App-Hive</figcaption>
                 </figure>

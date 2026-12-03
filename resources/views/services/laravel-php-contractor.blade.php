@@ -210,7 +210,7 @@
                         A Shopify app built with Laravel and Livewire.
 
                         <x-slot:footer>
-                            <figure class="panel-body space-y-2">
+                            <figure class="card-inset space-y-2">
                                 <blockquote class="italic">“{{ $appHive->testimonial }}”</blockquote>
                                 <figcaption>Philo, App-Hive</figcaption>
                             </figure>

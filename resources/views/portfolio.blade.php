@@ -112,7 +112,7 @@
 
                             @if ($project->testimonial)
                                 <x-slot:footer>
-                                    <p class="panel-body italic">“{{ $project->testimonial }}”</p>
+                                    <p class="card-inset italic">“{{ $project->testimonial }}”</p>
                                 </x-slot>
                             @endif
                         </x-card>
