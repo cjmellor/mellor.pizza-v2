@@ -39,7 +39,7 @@
             <div class="min-w-0 flex-1">
                 <flux:card.heading level="3">{{ $heading }}</flux:card.heading>
                 @if ($subheading)
-                    <flux:card.subheading>{{ $subheading }}</flux:card.subheading>
+                    <flux:card.subheading class="text-muted dark:text-white/70">{{ $subheading }}</flux:card.subheading>
                 @endif
             </div>
 
