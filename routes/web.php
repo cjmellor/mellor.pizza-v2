@@ -33,7 +33,7 @@ Route::view('/services', 'services.index')
     ->name('services')
     ->withHead(
         title: 'Laravel & PHP Development Services - Chris Mellor',
-        description: 'Laravel and PHP services from Chris Mellor: contract development, rescuing rushed or AI-built apps, and a fixed-price security review. Remote, worldwide.',
+        description: 'Chris Mellor, a remote Laravel and PHP contractor via Mellor Code Ltd: contract work, rescuing rushed or AI-built apps, and a fixed-price security review.',
     );
 
 Route::view('/services/laravel-php-contractor', 'services.laravel-php-contractor')

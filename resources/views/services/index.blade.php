@@ -35,7 +35,7 @@
 
     $facts = [
         'Business' => 'Mellor Code Ltd, registered in England and Wales, company no. 17369266',
-        'Who you work with' => 'Chris Mellor, directly',
+        'Who you work with' => 'Chris Mellor directly, a contractor via Mellor Code Ltd',
         'Where' => 'Remote, with clients worldwide. I work flexibly across time zones and can adapt to your team\'s working hours, whether you\'re in the UK, EU or US.',
         'Main stack' => 'Laravel, PHP 8, Livewire, Vue.js, Inertia.js, Alpine.js, Tailwind CSS',
         'Testing and delivery' => 'Pest, PHPUnit, CI, Docker',
@@ -72,8 +72,8 @@
 
     $serviceNodes = [
         Seo::service(name: 'Laravel & PHP contracting', description: 'Remote Laravel and PHP contract development: features, fixes, integrations and releases.', routeName: 'services.laravel-php-contractor'),
-        Seo::service(name: 'App rescue', description: 'Finding and fixing what is exposed or slow in apps built in a hurry, then keeping them hosted, backed up and patched.', routeName: 'services.app-rescue'),
-        Seo::service(name: 'App security review', description: 'A fixed-price security review of an app built fast. Written report in 5 working days.', routeName: 'app-security-review', offer: ['price' => '750', 'priceCurrency' => 'USD']),
+        Seo::service(name: 'App rescue', description: 'Finding and fixing what is exposed or slow in apps built in a hurry, then getting them hosted, backed up and patched. Remote, by a contractor via Mellor Code Ltd.', routeName: 'services.app-rescue'),
+        Seo::service(name: 'App security review', description: 'A fixed $750 review of the code and setup you share, with a written report in 5 working days.', routeName: 'app-security-review', offer: ['price' => '750', 'priceCurrency' => 'USD']),
     ];
 @endphp
 
@@ -102,9 +102,9 @@
             :$breadcrumbs
         >
             <flux:text class="lede">
-                I'm Chris Mellor, a Laravel and PHP contractor working remotely through my company, Mellor Code Ltd. I do contract
-                development on your team, fix apps that were built in a hurry, and run fixed-price security reviews and PHP patch checks.
-                I'm available now and take on clients worldwide.
+                I'm Chris Mellor, a remote Laravel and PHP contractor via Mellor Code Ltd. I do contract development on your team, fix apps
+                that were built in a hurry, and run fixed-price security reviews and PHP patch checks. I'm available now and take on clients
+                worldwide.
             </flux:text>
         </x-page-head>
 
@@ -112,6 +112,7 @@
             title="Which service do you need?"
             label="01"
         >
+            <flux:text class="copy">Pick the situation that matches, then read the short answer below or open the service page.</flux:text>
             <ul
                 class="grid gap-4"
                 role="list"
@@ -149,13 +150,53 @@
         </x-section>
 
         <x-section
-            title="How does working with me go?"
+            title="Can you upgrade a Laravel app to PHP 8.4?"
             label="02"
         >
             <flux:text class="copy">
-                I reply the same day and keep you updated as the work moves. I write the spec first, then build, then do a code and security
-                review before anything merges. I review everything before it lands, whether I wrote it or an AI agent did. Once the work's
-                paid for, everything's handed over: code, repo, keys and accounts.
+                Yes. I can check the PHP that is actually running, write an upgrade plan, and do the upgrade work.
+            </flux:text>
+            {{-- format-ignore-start --}}
+            <flux:text class="copy">
+                The starting point is a fixed $295
+                <flux:link href="{{ route('app-security-review') }}#php-patch-check">PHP patch and upgrade check</flux:link>,
+                written up within one working day. It covers the PHP and Laravel versions on each server and in each Docker image,
+                whether the server is actually patched, end-of-life dates, risky php.ini settings, and which PHP version to move to.
+                A larger upgrade, such as leaving PHP 8.2 before its security fixes end on 31 December 2026, is quoted after that.
+                If you book the upgrade work or the full security review within 30 days, the $295 comes off that bill.
+            </flux:text>
+            {{-- format-ignore-end --}}
+        </x-section>
+
+        <x-section
+            title="What does a security review cover?"
+            label="03"
+        >
+            <flux:text class="copy">
+                A fixed $750 review of the code and setup you share, with a written report in 5 working days.
+            </flux:text>
+            {{-- format-ignore-start --}}
+            <flux:text class="copy">
+                Every issue is ranked, explained in plain English, and given a fix estimate. It isn't a penetration test, and it doesn't
+                certify the app as secure. If you hire me to make the fixes, the $750 comes off the bill. That fix work is
+                <flux:link href="{{ route('services.app-rescue') }}" wire:navigate.hover>app rescue</flux:link>.
+                The full list of what I check is on the
+                <flux:link href="{{ route('app-security-review') }}" wire:navigate.hover>app security review</flux:link>
+                page.
+            </flux:text>
+            {{-- format-ignore-end --}}
+        </x-section>
+
+        <x-section
+            title="How does an engagement start?"
+            label="04"
+        >
+            <flux:text class="copy">
+                I reply the same day. I write the spec first, then build, then do a code and security review before anything merges.
+            </flux:text>
+            <flux:text class="copy">
+                I review everything before it lands, whether I wrote it or an AI agent did. Once the work is paid for, everything is handed
+                over: code, repo, keys and accounts.
                 <flux:link
                     href="{{ route('cv') }}"
                     wire:navigate.hover
@@ -167,7 +208,7 @@
 
         <x-section
             title="Key facts"
-            label="03"
+            label="05"
         >
             <dl class="grid gap-x-6 gap-y-3 text-[15px]/[1.7] sm:grid-cols-[max-content_1fr]">
                 @foreach ($facts as $term => $detail)
@@ -190,12 +231,12 @@
 
         <x-faq
             :items="$faqs"
-            label="04"
+            label="06"
         />
 
         <x-contact-band
             title="Tell me what you're building"
-            label="05"
+            label="07"
             button="Get in touch"
         >
             Send a few lines about the project and what you need. I reply the same day.

@@ -43,7 +43,7 @@
         Seo::webPage('WebPage', 'services.app-rescue'),
         Seo::service(
             name: 'App rescue',
-            description: 'Finding and fixing what is exposed or slow in apps built in a hurry, then keeping them hosted, backed up and patched.',
+            description: 'Finding and fixing what is exposed or slow in apps built in a hurry, then getting them hosted, backed up and patched. Remote, by a contractor via Mellor Code Ltd.',
             routeName: 'services.app-rescue',
         ),
         Seo::breadcrumbs($breadcrumbs),
@@ -58,18 +58,15 @@
         >
             <flux:text class="lede">
                 If your app was built fast, by a team in a hurry or with AI tools, and real users are on it now, I can make it safer to keep
-                running. I find what's exposed or slow, fix it, and get it hosted, backed up and patched properly.
+                running. I find what's exposed or slow, fix it, and get it hosted, backed up and patched properly. I work as a contractor
+                via Mellor Code Ltd, remotely.
             </flux:text>
+            {{-- format-ignore-start --}}
             <flux:text class="text-body">
                 Need another developer on your team instead? See
-                <flux:link
-                    href="{{ route('services.laravel-php-contractor') }}"
-                    wire:navigate.hover
-                >
-                    Laravel & PHP contracting
-                </flux:link>
-                .
+                <flux:link href="{{ route('services.laravel-php-contractor') }}" wire:navigate.hover>Laravel & PHP contracting</flux:link>.
             </flux:text>
+            {{-- format-ignore-end --}}
         </x-page-head>
 
         <x-section
@@ -90,12 +87,12 @@
         </x-section>
 
         <x-section
-            title="What does a rescue cover?"
+            title="What does a rescue or takeover look like?"
             label="02"
         >
             <flux:text class="copy">
-                A rescue covers security fixes, performance, hosting, backups and patching, then a full handover of the code, repo, keys and
-                accounts.
+                I start with the fixed-price security review, we agree which fixes to make, I make them, and I hand over the code, repo,
+                keys and accounts.
             </flux:text>
             <ul
                 class="grid gap-4 sm:grid-cols-2"
@@ -146,25 +143,19 @@
         </x-section>
 
         <x-section
-            title="How does a rescue work?"
+            title="How does a rescue start?"
             label="03"
         >
-            <flux:text class="copy">
-                It starts with the fixed-price security review. We then agree which fixes to make, I make them, and I can quote for ongoing
-                hosting if you want it.
-            </flux:text>
+            <flux:text class="copy">It starts with the $750 app security review and a written report in 5 working days.</flux:text>
             <ol class="list-decimal space-y-2 ps-5 text-[15px]/[1.7]">
+                {{-- format-ignore-start --}}
                 <li>
-                    It starts with the
-                    <flux:link
-                        href="{{ route('app-security-review') }}"
-                        wire:navigate.hover
-                    >
-                        app security review
-                    </flux:link>
-                    : $750 fixed, with a written report in 5 working days, every issue ranked, and a fix estimate for each. The price is in
+                    I do the
+                    <flux:link href="{{ route('app-security-review') }}" wire:navigate.hover>app security review</flux:link>:
+                    $750 fixed, with a written report in 5 working days, every issue ranked, and a fix estimate for each. The price is in
                     US dollars. I'm happy to quote the same amount in GBP, euro, or your local currency if that's easier.
                 </li>
+                {{-- format-ignore-end --}}
                 <li>We agree which fixes to make, using those estimates.</li>
                 <li>I make the fixes and review each one before it lands. If you hire me for the fixes, the $750 comes off the bill.</li>
                 <li>If you want, I can quote for keeping the app hosted, backed up and patched afterwards.</li>
@@ -172,32 +163,53 @@
         </x-section>
 
         <x-section
-            title="Why trust me with it?"
+            title="Can the rescue include a PHP 8.4 upgrade?"
             label="04"
         >
             <flux:text class="copy">
+                Yes, if the review or the $295
+                <flux:link href="{{ route('app-security-review') }}#php-patch-check">PHP patch and upgrade check</flux:link>
+                shows that it is the right move.
+            </flux:text>
+            <flux:text class="copy">
+                The check finds the PHP that is actually running and gives you a written upgrade plan, including which version to move to,
+                8.4 or 8.5. A larger upgrade, such as leaving PHP 8.2, is quoted separately. If you book that work within 30 days, the $295
+                comes off the bill.
+            </flux:text>
+        </x-section>
+
+        <x-section
+            title="Why trust me with it?"
+            label="05"
+        >
+            {{-- format-ignore-start --}}
+            <flux:text class="copy">
                 I'm a production engineer. When the php2shell PHP vulnerability landed, I flagged it to my client's team on release day. On
                 my own server, I moved three production sites onto a patched PHP build the same day, with no downtime.
-                <flux:link
-                    href="{{ route('app-security-review') }}"
-                    wire:navigate.hover
-                >
-                    More on the security review page
-                </flux:link>
-                .
+                <flux:link href="{{ route('app-security-review') }}" wire:navigate.hover>More on the security review page</flux:link>.
             </flux:text>
+            {{-- format-ignore-end --}}
         </x-section>
 
         <x-faq
             :items="$faqs"
-            label="05"
+            label="06"
         />
 
         <x-section
             title="Related services"
-            label="06"
+            label="07"
         >
             <ul class="list-bullets text-[15px]/[1.7]">
+                <li>
+                    <flux:link
+                        href="{{ route('services') }}"
+                        wire:navigate.hover
+                    >
+                        All services
+                    </flux:link>
+                    compares app rescue with contracting, the security review and the PHP patch check.
+                </li>
                 <li>
                     <flux:link
                         href="{{ route('app-security-review') }}"
@@ -221,7 +233,7 @@
 
         <x-contact-band
             title="Tell me what the app does"
-            label="07"
+            label="08"
             button="Get in touch"
         >
             Tell me what it's built with and what's worrying you. I reply the same day.

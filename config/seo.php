@@ -11,7 +11,7 @@ return [
     'person' => [
         'name' => 'Chris Mellor',
         'job_title' => 'Laravel & PHP contractor',
-        'description' => 'Remote Laravel and PHP contractor who builds features, rescues rushed or AI-built apps and runs fixed-price security reviews, working through Mellor Code Ltd.',
+        'description' => 'Remote Laravel and PHP contractor via Mellor Code Ltd. Builds features, rescues rushed or AI-built apps and runs fixed-price security reviews.',
         'email' => 'chris@mellor.pizza',
         'image' => 'images/faces/avatar-face-448.jpg',
         'knows_about' => ['Laravel', 'PHP', 'Livewire', 'Vue.js', 'Application security', 'Claude Code'],
