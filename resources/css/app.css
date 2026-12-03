@@ -18,7 +18,7 @@
 @theme {
     --color-accent: var(--color-pizza);
     --color-accent-content: var(--color-brand-ink);
-    --color-accent-foreground: var(--color-white);
+    --color-accent-foreground: var(--color-zinc-950);
 
     --color-canvas: #fcfcfc;
     --color-ink: var(--color-zinc-900);
@@ -77,7 +77,7 @@
 
 /* Must stay unlayered: the @theme variables compile unlayered, so a layered override never wins. */
 .dark {
-    --color-accent: var(--color-pizza-dark);
+    --color-accent: hsl(331 94% 42%);
     --color-accent-content: var(--color-brand-ink);
     --color-accent-foreground: var(--color-white);
 
@@ -90,7 +90,7 @@
     --color-panel: hsl(215 15% 20%);
     --color-brand: var(--color-pizza-dark);
     --color-brand-ink: var(--color-pink-400);
-    --color-brand-hover: var(--color-pink-600);
+    --color-brand-hover: var(--color-pink-700);
     --color-grid: rgb(255 255 255 / 0.05);
     --color-grid-brand: hsl(331 94% 52% / 0.12);
     --color-glow: hsl(331 94% 52% / 0.18);

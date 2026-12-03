@@ -25,7 +25,7 @@
             'text-brand-ink hover:bg-brand/6 focus-visible:bg-brand/6' => $menu && $cta,
             'border-line justify-center border-l px-6' => $bar,
             'nav:min-h-14 nav:flex-1 nav:first:border-l-0 lg:min-h-18 lg:flex-auto lg:px-5 lg:first:border-l xl:px-6' => $bar && ! $cta,
-            'nav:order-2 nav:flex nav:flex-none bg-brand hover:bg-brand-hover focus-visible:bg-brand-hover hidden text-white after:bg-white lg:order-3 lg:px-5 xl:px-6' => $bar && $cta,
+            'nav:order-2 nav:flex nav:flex-none bg-accent hover:bg-brand-hover focus-visible:bg-brand-hover text-accent-foreground after:bg-accent-foreground hidden lg:order-3 lg:px-5 xl:px-6' => $bar && $cta,
         ])
     }}
 >

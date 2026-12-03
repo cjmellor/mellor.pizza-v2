@@ -60,7 +60,7 @@
                     size="2xl"
                 >
                     Laravel &amp; PHP contractor.
-                    <span class="text-brand sm:whitespace-nowrap">Remote, worldwide.</span>
+                    <span class="text-brand-ink sm:whitespace-nowrap">Remote, worldwide.</span>
                 </flux:heading>
             </hgroup>
 
