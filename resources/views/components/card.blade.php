@@ -18,11 +18,22 @@
             @endif
 
             @if ($logo)
-                <img
-                    class="size-8 flex-none rounded-full object-cover ring-1 ring-zinc-900/10"
-                    src="{{ $logo }}"
-                    alt="{{ $heading }} logo"
-                />
+                <picture class="flex-none">
+                    @unless (str_ends_with($logo, '.svg'))
+                        <source
+                            type="image/webp"
+                            srcset="{{ preg_replace('/\.\w+$/', '.webp', $logo) }}"
+                        />
+                    @endunless
+
+                    <img
+                        class="size-8 rounded-full object-cover ring-1 ring-zinc-900/10"
+                        src="{{ $logo }}"
+                        alt="{{ $heading }} logo"
+                        width="32"
+                        height="32"
+                    />
+                </picture>
             @endif
 
             <div class="min-w-0 flex-1">
