@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Seo;
 
 use App\Articles\Article;
+use App\Eol\EolData;
 use App\Portfolio\Testimonial;
 use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Collection;
@@ -31,6 +32,7 @@ final class Seo
         'contact' => '2026-11-19',
         'privacy' => '2026-11-19',
         'articles' => '2026-11-23',
+        'eol-checker' => '2026-12-07',
     ];
 
     /**
@@ -58,6 +60,10 @@ final class Seo
 
         if ($routeName === 'articles') {
             return max($date, Article::published()->max(fn (Article $article): string => $article->updatedAt->toDateString()));
+        }
+
+        if ($routeName === 'eol-checker') {
+            return max($date, app(EolData::class)->current()->datesChangedAt->toDateString());
         }
 
         return $date;

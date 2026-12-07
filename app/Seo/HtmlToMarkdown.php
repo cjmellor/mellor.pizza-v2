@@ -77,7 +77,7 @@ final class HtmlToMarkdown
             $tag === 'br' => "\n",
             $tag === 'ul' || $tag === 'ol' => $this->list($node, $tag === 'ol'),
             $tag === 'blockquote' => "\n\n> ".$this->inline($inner)."\n\n",
-            in_array($tag, ['p', 'div', 'section', 'header', 'hgroup', 'figure', 'figcaption', 'main', 'dl', 'dt', 'dd', 'li'], true) => "\n\n".mb_trim($inner)."\n\n",
+            in_array($tag, ['p', 'div', 'section', 'header', 'hgroup', 'figure', 'figcaption', 'main', 'dl', 'dt', 'dd', 'li', 'summary'], true) => "\n\n".mb_trim($inner)."\n\n",
             default => $inner,
         };
     }

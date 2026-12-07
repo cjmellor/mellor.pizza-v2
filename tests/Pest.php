@@ -47,3 +47,28 @@ function something()
 {
     // ..
 }
+
+/**
+ * @param  array<string, mixed>  $overrides  URL pattern => response
+ */
+function fakeEolSources(array $overrides = []): void
+{
+    $fixture = fn (string $name): string => file_get_contents(__DIR__.'/Fixtures/eol/'.$name);
+
+    $defaults = [
+        'endoflife.date/api/php.json' => Illuminate\Support\Facades\Http::response($fixture('endoflife-php.json')),
+        'endoflife.date/api/laravel.json' => Illuminate\Support\Facades\Http::response($fixture('endoflife-laravel.json')),
+        'www.php.net/releases/branches.php' => Illuminate\Support\Facades\Http::response($fixture('php-net-branches.json')),
+        'raw.githubusercontent.com/laravel/docs/*' => Illuminate\Support\Facades\Http::response($fixture('laravel-docs-releases.md')),
+        'packagist.org/api/security-advisories/' => Illuminate\Support\Facades\Http::response($fixture('packagist-advisories.json')),
+    ];
+
+    Illuminate\Support\Facades\Http::fake([...$overrides, ...array_diff_key($defaults, $overrides)]);
+}
+
+function eolDataset(): App\Eol\Dataset
+{
+    fakeEolSources();
+
+    return app(App\Eol\EolData::class)->refresh();
+}

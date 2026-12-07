@@ -104,6 +104,14 @@
                                 Articles
                             </flux:link>
                         @endif
+
+                        <flux:link
+                            class="text-inherit"
+                            href="{{ route('eol-checker') }}"
+                            wire:navigate.hover
+                        >
+                            PHP end of life checker
+                        </flux:link>
                     </span>
                 </footer>
             </div>
