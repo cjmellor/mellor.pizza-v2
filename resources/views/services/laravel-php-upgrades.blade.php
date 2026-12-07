@@ -72,16 +72,18 @@
             :$breadcrumbs
         >
             <flux:text class="lede">{{ $answer }}</flux:text>
-            <flux:text class="text-body">Laravel and PHP come first. I also bring other stacks up to date when the job needs it.</flux:text>
+            <flux:text class="text-body">
+                This is my Laravel upgrade service. Laravel and PHP come first, and I bring other stacks up to date when the job needs it.
+            </flux:text>
         </x-page-head>
 
         {{-- format-ignore-start --}}
         <x-section title="Key takeaways" label="01">
             <ol class="list-decimal space-y-2 ps-5 text-[15px]/[1.7]">
-                <li>PHP 8.2 gets its last security fixes on 31 December 2026, according to <flux:link href="https://www.php.net/supported-versions.php">php.net's supported versions page</flux:link>. The article on <flux:link href="{{ $eolArticle }}" wire:navigate.hover>PHP 8.2 end of life</flux:link> covers what to check.</li>
+                <li>PHP 8.2 gets its last security fixes on 31 December 2026, according to <flux:link href="https://www.php.net/supported-versions.php">php.net's supported versions page</flux:link>. My <flux:link href="{{ $eolArticle }}" wire:navigate.hover>PHP 8.2 article</flux:link> covers what to check.</li>
                 <li>Check the versions you actually run before you plan the jump. Use the <flux:link href="{{ $checker }}">PHP and Laravel end-of-life checker</flux:link>, or book the <flux:link href="{{ $patchCheck }}">PHP patch and upgrade check</flux:link>.</li>
                 <li>Upgrades go wrong when several major versions move at once with no tests. I stage the work and keep a rollback path.</li>
-                <li>To do it yourself, follow <flux:link href="{{ $guide }}">how to upgrade PHP version in Laravel</flux:link>. This page is for when you want the work done for you.</li>
+                <li>To do it yourself, follow the <flux:link href="{{ $guide }}">step-by-step upgrade guide</flux:link>. This page is for when you want the work done for you.</li>
             </ol>
             <flux:text class="text-body text-sm">Dates checked against php.net on 7 December 2026.</flux:text>
         </x-section>
@@ -137,7 +139,7 @@
             </ul>
             {{-- format-ignore-start --}}
             <flux:text class="copy">
-                For the dates on your versions, use the <flux:link href="{{ $checker }}">PHP and Laravel end-of-life checker</flux:link>. The guide on <flux:link href="{{ $guide }}">how to upgrade PHP version in Laravel</flux:link> has the compatibility table.
+                For the dates on your versions, use the <flux:link href="{{ $checker }}">PHP and Laravel end-of-life checker</flux:link>. The <flux:link href="{{ $guide }}">upgrade guide</flux:link> has the compatibility table.
             </flux:text>
             {{-- format-ignore-end --}}
         </x-section>
@@ -187,14 +189,28 @@
             </ol>
             {{-- format-ignore-start --}}
             <flux:text class="copy">
-                AI does the mechanical work, such as deprecation sweeps and reading Rector and PHPStan output. I review every change, and the tests decide what merges. For the commands, read <flux:link href="{{ $guide }}">how to upgrade PHP version in Laravel</flux:link>.
+                AI does the mechanical work, such as deprecation sweeps and reading Rector and PHPStan output. I review every change, and the tests decide what merges. The commands are in the <flux:link href="{{ $guide }}">upgrade guide</flux:link>.
             </flux:text>
             {{-- format-ignore-end --}}
         </x-section>
 
+        {{-- format-ignore-start --}}
+        <x-section title="When isn't Laravel Shift enough?" label="06">
+            <flux:text class="copy">
+                When the app has custom code, packages that hold back the new version, or too few tests to show it still works afterwards. <flux:link href="https://laravelshift.com">Laravel Shift</flux:link> automates the routine changes in a Laravel upgrade, and <flux:link href="https://laravel.com/docs/11.x/upgrade">Laravel's own upgrade guide</flux:link> suggests it. On a tidy app with good tests, it may do most of the work.
+            </flux:text>
+            <flux:text class="copy">
+                <flux:link href="https://laravelshift.com/faq">Shift's FAQ</flux:link> says it can't always finish, because of custom code and changes in third-party packages. It leaves a comment on its pull request for each change it can't make reliably. That work needs a person.
+            </flux:text>
+            <flux:text class="copy">
+                I review what the automated upgrade changed and finish what it left, and the tests decide what merges. If you've already run Shift, I can start from its pull request.
+            </flux:text>
+        </x-section>
+        {{-- format-ignore-end --}}
+
         <x-section
             title="Will the upgrade take the app down?"
-            label="06"
+            label="07"
         >
             <flux:text class="copy">
                 I've never had downtime from an upgrade. I plan each release with a backup and a rollback path. That's my experience, not a
@@ -204,7 +220,7 @@
 
         <x-section
             title="What if the app has no tests?"
-            label="07"
+            label="08"
         >
             <flux:text class="copy">
                 I add tests around the paths that matter before I change any versions. Then I upgrade, and those tests check each step.
@@ -213,7 +229,7 @@
 
         <x-section
             title="Do you also upgrade PHP and the server?"
-            label="08"
+            label="09"
         >
             <flux:text class="copy">
                 Yes, when reaching a supported version needs it. I plan the PHP runtime, the Docker images or host, and the application
@@ -221,13 +237,13 @@
             </flux:text>
             {{-- format-ignore-start --}}
             <flux:text class="copy">
-                The <flux:link href="{{ $patchCheck }}">PHP patch and upgrade check</flux:link> looks at what each server runs. The article on <flux:link href="{{ $eolArticle }}" wire:navigate.hover>PHP 8.2 end of life</flux:link> has the dates and the latest fixes.
+                The <flux:link href="{{ $patchCheck }}">PHP patch and upgrade check</flux:link> looks at what each server runs and what to upgrade to.
             </flux:text>
             {{-- format-ignore-end --}}
         </x-section>
 
         {{-- format-ignore-start --}}
-        <x-section title="From my own upgrades" label="09">
+        <x-section title="From my own upgrades" label="10">
             <flux:text class="copy">
                 I've upgraded Laravel apps through every major version: Laravel 8 to 9, 9 to 10, 10 to 11, 11 to 12 and 12 to 13. I've never had downtime from an upgrade.
             </flux:text>
@@ -245,16 +261,16 @@
 
         <x-faq
             :items="$faqs"
-            label="10"
+            label="11"
         />
 
         {{-- format-ignore-start --}}
-        <x-section title="Related pages" label="11">
+        <x-section title="Related pages" label="12">
             <ul class="list-bullets text-[15px]/[1.7]">
-                <li><flux:link href="{{ $guide }}">How to upgrade PHP version in Laravel</flux:link> is the step-by-step guide.</li>
+                <li>The <flux:link href="{{ $guide }}">step-by-step upgrade guide</flux:link> is for doing the upgrade yourself.</li>
                 <li>The <flux:link href="{{ $checker }}">PHP and Laravel end-of-life checker</flux:link> shows when your versions stop getting fixes.</li>
                 <li>The <flux:link href="{{ $patchCheck }}">PHP patch and upgrade check</flux:link> tells you what each server runs and what to upgrade to.</li>
-                <li>The article on <flux:link href="{{ $eolArticle }}" wire:navigate.hover>PHP 8.2 end of life</flux:link> covers the dates and the latest fixes.</li>
+                <li>My <flux:link href="{{ $eolArticle }}" wire:navigate.hover>PHP 8.2 article</flux:link> covers the dates and the latest fixes.</li>
                 <li><flux:link href="{{ route('articles.show', 'php-8-6-laravel') }}" wire:navigate.hover>PHP 8.6 for Laravel</flux:link> says whether Laravel supports PHP 8.6 yet.</li>
                 <li><flux:link href="{{ route('services.laravel-php-contractor') }}" wire:navigate.hover>Laravel and PHP contracting</flux:link> is for work beyond the upgrade.</li>
                 <li><flux:link href="{{ route('services.app-rescue') }}" wire:navigate.hover>App rescue</flux:link> is for live apps that were built in a hurry.</li>
@@ -267,7 +283,7 @@
 
         <x-contact-band
             title="Tell me where the app is now"
-            label="12"
+            label="13"
             button="Get in touch"
         >
             Tell me the Laravel and PHP versions you're on, and what you want to move to. I work remotely with clients worldwide, and I

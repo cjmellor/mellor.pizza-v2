@@ -21,7 +21,7 @@ it('serves the page with the agreed H1, title, description and canonical', funct
 
     expect($page->querySelectorAll('h1'))->toHaveCount(1)
         ->and(mb_trim($page->querySelector('h1')->textContent))->toBe('Laravel and PHP upgrades')
-        ->and($page->title)->toBe('Laravel and PHP Upgrades - Chris Mellor')
+        ->and($page->title)->toBe('Laravel Upgrade Service - Chris Mellor')
         ->and($page->querySelector('meta[name="description"]')->getAttribute('content'))
         ->toBe('Bring a Laravel or PHP app up to a supported version without a risky leap. I audit first, add tests around the paths that matter, then upgrade in stages.')
         ->and($page->querySelector('link[rel="canonical"]')->getAttribute('href'))->toBe('https://mellor.pizza/services/laravel-php-upgrades');
@@ -80,7 +80,7 @@ it('lists the page in the sitemap and under Services in llms.txt', function () {
     $llms = $this->get('/llms.txt')->assertOk()->getContent();
     $services = mb_substr($llms, mb_strpos($llms, '## Services'));
 
-    expect($services)->toContain('- [Laravel and PHP Upgrades - Chris Mellor](https://mellor.pizza/services/laravel-php-upgrades)');
+    expect($services)->toContain('- [Laravel Upgrade Service - Chris Mellor](https://mellor.pizza/services/laravel-php-upgrades)');
 });
 
 it('leaves the pages on content hold untouched', function () {

@@ -53,7 +53,7 @@ Route::view('/services/app-rescue', 'services.app-rescue')
 Route::view('/services/laravel-php-upgrades', 'services.laravel-php-upgrades')
     ->name('services.laravel-php-upgrades')
     ->withHead(
-        title: 'Laravel and PHP Upgrades - Chris Mellor',
+        title: 'Laravel Upgrade Service - Chris Mellor',
         description: 'Bring a Laravel or PHP app up to a supported version without a risky leap. I audit first, add tests around the paths that matter, then upgrade in stages.',
     );
 
