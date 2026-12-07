@@ -15,7 +15,7 @@ final class Seo
 {
     private const array EXCLUDED_ROUTES = ['sitemap', 'llms'];
 
-    private const array SERVICE_ROUTES = ['services', 'services.laravel-php-contractor', 'services.app-rescue', 'app-security-review'];
+    private const array SERVICE_ROUTES = ['services', 'services.laravel-php-contractor', 'services.app-rescue', 'services.laravel-php-upgrades', 'app-security-review'];
 
     // Bump a page's date when its content changes. Deploys ship without .git and reset file mtimes, so neither can supply it.
     private const array LAST_MODIFIED = [
@@ -25,6 +25,7 @@ final class Seo
         'services' => '2026-12-03',
         'services.laravel-php-contractor' => '2026-11-19',
         'services.app-rescue' => '2026-12-03',
+        'services.laravel-php-upgrades' => '2026-12-07',
         'app-security-review' => '2026-11-19',
         'contact' => '2026-11-19',
         'privacy' => '2026-11-19',

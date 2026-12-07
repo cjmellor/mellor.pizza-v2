@@ -50,6 +50,13 @@ Route::view('/services/app-rescue', 'services.app-rescue')
         description: "Built fast by a team in a hurry or with AI tools? I find what's exposed or slow, fix it, and can quote to keep the app hosted, backed up and patched.",
     );
 
+Route::view('/services/laravel-php-upgrades', 'services.laravel-php-upgrades')
+    ->name('services.laravel-php-upgrades')
+    ->withHead(
+        title: 'Laravel and PHP Upgrades - Chris Mellor',
+        description: 'Bring a Laravel or PHP app up to a supported version without a risky leap. I audit first, add tests around the paths that matter, then upgrade in stages.',
+    );
+
 Route::view('/app-security-review', 'app-security-review')
     ->name('app-security-review')
     ->withHead(
