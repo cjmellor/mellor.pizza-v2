@@ -340,7 +340,7 @@
             label="11"
         >
             <flux:text class="copy">
-                Chris Mellor is an AI developer with a PHP and Laravel background, working remotely through Mellor Code Ltd.
+                I'm Chris Mellor, an AI developer with a PHP and Laravel background, working remotely through Mellor Code Ltd.
             </flux:text>
             {{-- format-ignore-start --}}
             <flux:text class="copy">
