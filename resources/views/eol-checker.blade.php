@@ -20,6 +20,14 @@
     $helpSubjects = array_map(fn (Cycle $cycle): string => $cycle->name(), array_filter([$assessment->php, $assessment->laravel], fn (?Cycle $cycle): bool => $cycle !== null && ($cycle->status($today) === Status::EndOfLife || ($cycle->status($today) === Status::SecurityOnly && $cycle->daysToSecurityEnd($today) < 90))));
 @endphp
 
+@push('stylesheets')
+    <style>
+        html:has(#checker) {
+            scroll-behavior: auto;
+        }
+    </style>
+@endpush
+
 <x-layout.main
     :schema="[
         Seo::webPage('WebPage', 'eol-checker'),
