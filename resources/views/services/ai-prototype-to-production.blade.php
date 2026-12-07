@@ -1,7 +1,7 @@
 @php
     use App\Seo\Seo;
 
-    $answer = 'If you have a working prototype from Cursor, Claude, Lovable, Bolt, v0, Replit or a similar tool, I can turn it into a production app. That means real authentication, a data model that holds, tests, and hosting with backups. I work first in PHP and Laravel, and I take on other stacks when the job needs it.';
+    $answer = 'If you built a prototype or vibe-coded app in Cursor, Claude, Lovable, Bolt, v0 or Replit, I turn it into a production app. As a solo senior full-stack engineer, I audit, harden and ship it with real authentication, a proper database, tests, hosting and backups. I work first in PHP and Laravel, and take on other stacks when needed.';
 
     $signs = ['Is sign-in a placeholder, or can one user see another user\'s data?', 'Are API keys or other secrets in the browser code or in a public repo?', 'Does it work for a handful of testers, with no idea what real traffic will do to it?', 'Does every change you ask the AI tool for break something else?', 'Are there no tests, no backups and no monitoring?', 'Would a technical review by an investor or a large customer turn up problems?'];
 
@@ -16,7 +16,7 @@
         ],
         [
             'question' => 'Which AI tools can you work from?',
-            'answer' => 'Cursor, Claude, Lovable, Bolt, v0, Replit or any similar tool. What I need is the code, usually as a Git repo or an export.',
+            'answer' => 'I can take a prototype or vibe-coded app built in Cursor, Claude, Lovable, Bolt, v0, Replit or a similar tool. Share the code as a Git repo or an export, and I\'ll audit what\'s there before we move it to production.',
         ],
         [
             'question' => 'What happens to my existing prototype?',
@@ -340,7 +340,8 @@
             label="11"
         >
             <flux:text class="copy">
-                I'm Chris Mellor, an AI developer with a PHP and Laravel background, working remotely through Mellor Code Ltd.
+                I'm Chris Mellor, an AI developer with a PHP and Laravel background, working remotely through Mellor Code Ltd. You work
+                directly with one senior full-stack engineer from the initial code audit through hardening and launch.
             </flux:text>
             {{-- format-ignore-start --}}
             <flux:text class="copy">

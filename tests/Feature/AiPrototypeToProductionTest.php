@@ -39,10 +39,15 @@ it('canonicalises UTM variants to the clean URL', function () {
 });
 
 it('opens with a 40 to 70 word answer under the H1', function () {
-    $answer = mb_trim(aiPrototypeDom(aiPrototypePage())->querySelector('h1 ~ .lede, hgroup + .lede')->textContent);
+    $dom = aiPrototypeDom(aiPrototypePage());
+    $answer = mb_trim($dom->querySelector('h1 ~ .lede, hgroup + .lede')->textContent);
+    $faqGraph = collect(json_decode($dom->querySelector('script[type="application/ld+json"]')->textContent, true, flags: JSON_THROW_ON_ERROR)['@graph'])
+        ->firstWhere('@type', 'FAQPage');
+    $faqText = collect($faqGraph['mainEntity'])->pluck('acceptedAnswer.text')->implode(' ');
 
     expect(str_word_count($answer, 0, '0123456789-'))->toBeGreaterThanOrEqual(40)->toBeLessThanOrEqual(70)
-        ->and($answer)->toContain('PHP and Laravel');
+        ->and($answer)->toContain('PHP and Laravel', 'vibe-coded', 'Cursor', 'Claude', 'Lovable', 'Bolt', 'v0', 'Replit')
+        ->and($faqText)->toContain('vibe-coded', 'Cursor', 'Claude', 'Lovable', 'Bolt', 'v0', 'Replit');
 });
 
 it('links out to app rescue, the security review, contracting and contact', function () {
