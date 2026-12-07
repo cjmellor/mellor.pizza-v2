@@ -45,6 +45,21 @@ return [
             ],
             'cta' => "If you'd like a written view of what PHP your servers really run, and whether an upgrade is safe yet, I do a fixed-price [PHP patch and upgrade check](/app-security-review#php-patch-check). It's $295, written up within one working day. If you're still on PHP 8.2, the [PHP 8.2 end of life article](/articles/php-8-2-end-of-life-laravel) covers what to do first.",
         ],
+        'upgrade-php-version-laravel' => [
+            'title' => 'How to Upgrade PHP Version in Laravel: 8.2 to 8.4 (2026)',
+            'short_title' => 'Upgrade PHP version in Laravel',
+            'h1' => 'How to upgrade PHP version in Laravel',
+            'description' => 'Move a Laravel app off PHP 8.2 before security fixes end on 31 December 2026. Which PHP your Laravel version supports, the steps, and how to roll back.',
+            'published_at' => '2026-12-07T10:00:00+00:00',
+            'updated_at' => '2026-12-07T10:00:00+00:00',
+            'published' => true,
+            'how_to' => [
+                'name' => 'How to upgrade the PHP version of a Laravel app',
+                'description' => 'Find what runs, pick a target, clear the Composer blockers and deprecations, and test on both PHP versions. Then switch staging, then production, and remove the old version once the new one runs clean.',
+            ],
+            'cta' => "If you'd like help with the upgrade, I do a [PHP patch and upgrade check](/app-security-review#php-patch-check). It covers what PHP your servers really run and gives you a written plan to get off 8.2. If you'd rather hand over the work, you can [hire me as a Laravel and PHP contractor](/services/laravel-php-contractor). If the app is already broken, or was built in a hurry, [app rescue](/services/app-rescue) covers the fix work.",
+            'bio' => 'Chris Mellor is an AI developer with a PHP and Laravel background, working remotely through Mellor Code Ltd. His [CV](/cv) has more detail, and you can [get in touch](/contact) about an upgrade.',
+        ],
     ],
 
 ];

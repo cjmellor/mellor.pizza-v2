@@ -8,6 +8,10 @@
     if ($article->faqs !== []) {
         $schema[] = Seo::faqPage($article->faqs);
     }
+
+    if ($article->howTo) {
+        $schema[] = Seo::howTo($article);
+    }
 @endphp
 
 <x-layout.main :$schema>
@@ -20,10 +24,8 @@
             <p class="font-roboto-mono text-muted text-xs tracking-[0.04em]">
                 Chris Mellor · Published
                 <time datetime="{{ $article->publishedAt->toDateString() }}">{{ $article->publishedAt->format('j F Y') }}</time>
-                @if ($article->wasUpdated())
-                    · Updated
-                    <time datetime="{{ $article->updatedAt->toDateString() }}">{{ $article->updatedAt->format('j F Y') }}</time>
-                @endif
+                · Updated
+                <time datetime="{{ $article->updatedAt->toDateString() }}">{{ $article->updatedAt->format('j F Y') }}</time>
             </p>
         </x-page-head>
 
@@ -71,23 +73,28 @@
                     height="56"
                     width="56"
                 />
-                <flux:text class="copy">
-                    Chris Mellor is a Laravel and PHP contractor working remotely through Mellor Code Ltd. His
-                    <flux:link
-                        href="{{ route('cv') }}"
-                        wire:navigate.hover
-                    >
-                        CV
-                    </flux:link>
-                    and
-                    <flux:link
-                        href="{{ route('services') }}"
-                        wire:navigate.hover
-                    >
-                        services
-                    </flux:link>
-                    pages have more detail.
-                </flux:text>
+
+                @if ($article->bio)
+                    <div class="article-prose">{{ Str::of($article->bio)->markdown()->toHtmlString() }}</div>
+                @else
+                    <flux:text class="copy">
+                        Chris Mellor is a Laravel and PHP contractor working remotely through Mellor Code Ltd. His
+                        <flux:link
+                            href="{{ route('cv') }}"
+                            wire:navigate.hover
+                        >
+                            CV
+                        </flux:link>
+                        and
+                        <flux:link
+                            href="{{ route('services') }}"
+                            wire:navigate.hover
+                        >
+                            services
+                        </flux:link>
+                        pages have more detail.
+                    </flux:text>
+                @endif
             </div>
         </section>
     </main>

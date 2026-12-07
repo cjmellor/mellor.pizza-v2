@@ -212,6 +212,35 @@ final class Seo
     }
 
     /**
+     * @return array<string, mixed>
+     */
+    public static function howTo(Article $article): array
+    {
+        $body = \Dom\HTMLDocument::createFromString('<!DOCTYPE html><body>'.$article->body(), LIBXML_NOERROR);
+        $steps = [];
+
+        foreach ($body->querySelectorAll('h3') as $heading) {
+            if (preg_match('/^\d+\.\s+(.+)$/', mb_trim($heading->textContent), $match)) {
+                $steps[] = [
+                    '@type' => 'HowToStep',
+                    'position' => count($steps) + 1,
+                    'name' => $match[1],
+                    'text' => mb_trim($heading->nextElementSibling->textContent),
+                ];
+            }
+        }
+
+        return [
+            '@type' => 'HowTo',
+            '@id' => $article->url().'#how-to',
+            'name' => $article->howTo['name'],
+            'description' => $article->howTo['description'],
+            'inLanguage' => 'en-GB',
+            'step' => $steps,
+        ];
+    }
+
+    /**
      * @param  array<string, string>  $trail  route name or absolute URL => label
      * @return array<string, mixed>
      */

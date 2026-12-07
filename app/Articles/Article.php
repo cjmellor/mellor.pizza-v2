@@ -14,6 +14,7 @@ final readonly class Article
 {
     /**
      * @param  list<array{question: string, answer: string}>  $faqs
+     * @param  array{name: string, description: string}|null  $howTo
      */
     public function __construct(
         public string $slug,
@@ -26,6 +27,8 @@ final readonly class Article
         public bool $published,
         public array $faqs = [],
         public ?string $cta = null,
+        public ?array $howTo = null,
+        public ?string $bio = null,
     ) {}
 
     /**
@@ -45,6 +48,8 @@ final readonly class Article
                 published: $article['published'],
                 faqs: $article['faqs'] ?? [],
                 cta: $article['cta'] ?? null,
+                howTo: $article['how_to'] ?? null,
+                bio: $article['bio'] ?? null,
             ))
             ->filter(fn (self $article): bool => $article->published)
             ->sortByDesc(fn (self $article): int => $article->publishedAt->getTimestamp())
@@ -64,11 +69,6 @@ final readonly class Article
     public function url(): string
     {
         return Seo::url(route('articles.show', $this->slug, absolute: false));
-    }
-
-    public function wasUpdated(): bool
-    {
-        return $this->updatedAt->greaterThan($this->publishedAt);
     }
 
     public function body(): HtmlString
