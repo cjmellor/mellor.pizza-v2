@@ -28,7 +28,7 @@
         ],
         [
             'question' => 'Do you only work in Laravel?',
-            'answer' => 'No. I work first in PHP and Laravel, and I take on other languages and frameworks when the job needs it. I built a Go command-line tool for Kandu and use Python in Soloize, which are both my own projects.',
+            'answer' => 'No. I work first in PHP and Laravel, and I take on other languages and frameworks when the job needs it. On my own projects, I\'ve built a command-line tool in Go and used Python alongside Laravel.',
         ],
         [
             'question' => 'How does the work start?',
@@ -253,8 +253,8 @@
                 I work first in PHP and Laravel, including Livewire and Vue. I take on other languages and frameworks when the job needs it.
             </flux:text>
             <flux:text class="copy">
-                I wrote a Go command-line tool for Kandu, my first Go, using AI. Soloize uses Python and PyTorch alongside Laravel. Both are
-                my own projects.
+                On my own projects, I've used AI to write a production-ready command-line tool in Go, my first Go. I've also used Python and
+                PyTorch alongside Laravel.
             </flux:text>
         </x-section>
 
