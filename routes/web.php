@@ -57,6 +57,13 @@ Route::view('/services/laravel-php-upgrades', 'services.laravel-php-upgrades')
         description: 'Bring a Laravel or PHP app up to a supported version without a risky leap. I audit first, add tests around the paths that matter, then upgrade in stages.',
     );
 
+Route::view('/services/ai-prototype-to-production', 'services.ai-prototype-to-production')
+    ->name('services.ai-prototype-to-production')
+    ->withHead(
+        title: 'Turn an AI Prototype into a Production App - Chris Mellor',
+        description: 'You have a working demo from Cursor, Claude, Lovable or a similar tool. I turn it into a maintainable production app: auth, data, tests, hosting and backups.',
+    );
+
 Route::view('/app-security-review', 'app-security-review')
     ->name('app-security-review')
     ->withHead(
