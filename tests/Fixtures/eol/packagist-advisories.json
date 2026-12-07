@@ -1,0 +1,147 @@
+{
+    "advisories": {
+        "laravel/framework": [
+            {
+                "advisoryId": "PKSA-b41t-wbzk-9q51",
+                "packageName": "laravel/framework",
+                "remoteId": "GHSA-f9x3-7vq9-cph6",
+                "title": "Laravel TokenGuard authentication bypass through non-string API credentials",
+                "link": "https://github.com/advisories/GHSA-f9x3-7vq9-cph6",
+                "cve": "CVE-2026-114509",
+                "affectedVersions": "<10.50.4|>=11.0.0,<11.56.1|>=12.0.0,<12.68.0|>=13.0.0,<13.27.0",
+                "source": "GitHub",
+                "reportedAt": "2026-10-23 21:50:27",
+                "composerRepository": "https://packagist.org",
+                "severity": "critical",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-f9x3-7vq9-cph6"
+                    }
+                ]
+            },
+            {
+                "advisoryId": "PKSA-7567-ypy7-f3yn",
+                "packageName": "laravel/framework",
+                "remoteId": "GHSA-c25c-x5r7-2v5m",
+                "title": "Laravel: Numeric validation can exhaust resources via extreme exponent input",
+                "link": "https://github.com/advisories/GHSA-c25c-x5r7-2v5m",
+                "cve": "CVE-2026-142610",
+                "affectedVersions": ">=13.0.0,<13.44.1|<12.74.0",
+                "source": "GitHub",
+                "reportedAt": "2026-12-04 00:07:19",
+                "composerRepository": "https://packagist.org",
+                "severity": "high",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-c25c-x5r7-2v5m"
+                    }
+                ]
+            },
+            {
+                "advisoryId": "PKSA-sgm8-1xcp-bj7c",
+                "packageName": "laravel/framework",
+                "remoteId": "GHSA-ww2c-pqp9-rvrq",
+                "title": "Laravel: Cross-Origin Auth Token Leakage Through Broadcasting JSONP Callback",
+                "link": "https://github.com/advisories/GHSA-ww2c-pqp9-rvrq",
+                "cve": "CVE-2026-142622",
+                "affectedVersions": "<12.53.0",
+                "source": "GitHub",
+                "reportedAt": "2026-12-03 23:03:14",
+                "composerRepository": "https://packagist.org",
+                "severity": "low",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-ww2c-pqp9-rvrq"
+                    }
+                ]
+            },
+            {
+                "advisoryId": "PKSA-sr9t-nhyt-2gqs",
+                "packageName": "laravel/framework",
+                "remoteId": "GHSA-ch34-gjmh-c4hp",
+                "title": "Laravel: Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values",
+                "link": "https://github.com/advisories/GHSA-ch34-gjmh-c4hp",
+                "cve": "CVE-2026-142637",
+                "affectedVersions": "<12.73.0|>=13.0.0,<13.43.0",
+                "source": "GitHub",
+                "reportedAt": "2026-12-03 23:00:40",
+                "composerRepository": "https://packagist.org",
+                "severity": "medium",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-ch34-gjmh-c4hp"
+                    }
+                ]
+            }
+        ],
+        "guzzlehttp/guzzle": [
+            {
+                "advisoryId": "PKSA-gcrk-3vtt-1r14",
+                "packageName": "guzzlehttp/guzzle",
+                "remoteId": "GHSA-v5mv-p594-2x33",
+                "title": "Guzzle: Noncanonical host can bypass host-based checks",
+                "link": "https://github.com/advisories/GHSA-v5mv-p594-2x33",
+                "cve": "CVE-2026-69246",
+                "affectedVersions": ">=8.0.0,<8.0.1|<7.15.2",
+                "source": "GitHub",
+                "reportedAt": "2026-08-03 21:07:26",
+                "composerRepository": "https://packagist.org",
+                "severity": "high",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-v5mv-p594-2x33"
+                    }
+                ]
+            },
+            {
+                "advisoryId": "PKSA-cnw1-2ytm-cgr8",
+                "packageName": "guzzlehttp/guzzle",
+                "remoteId": "GHSA-f7vp-7xgx-4w4r",
+                "title": "Guzzle: Noncanonical cookie domain keeps subdomain scope",
+                "link": "https://github.com/advisories/GHSA-f7vp-7xgx-4w4r",
+                "cve": "CVE-2026-69245",
+                "affectedVersions": ">=8.0.0,<8.0.1|<7.15.2",
+                "source": "GitHub",
+                "reportedAt": "2026-08-03 21:05:26",
+                "composerRepository": "https://packagist.org",
+                "severity": "medium",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-f7vp-7xgx-4w4r"
+                    }
+                ]
+            }
+        ],
+        "phpunit/phpunit": [
+            {
+                "advisoryId": "PKSA-z3gr-8qht-p93v",
+                "packageName": "phpunit/phpunit",
+                "remoteId": "phpunit/phpunit/CVE-2026-24765.yaml",
+                "title": "Unsafe Deserialization in PHPT Code Coverage Handling",
+                "link": "https://github.com/sebastianbergmann/phpunit/security/advisories/GHSA-vvj3-c3rp-c85p",
+                "cve": "CVE-2026-24765",
+                "affectedVersions": ">=0,<8.5.52|>=9.0.0,<9.6.33|>=10.0.0,<10.5.62|>=11.0.0,<11.5.50|>=12.0.0,<12.5.8",
+                "source": "FriendsOfPHP/security-advisories",
+                "reportedAt": "2026-01-27 05:21:14",
+                "composerRepository": "https://packagist.org",
+                "severity": "high",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-vvj3-c3rp-c85p"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "phpunit/phpunit/CVE-2026-24765.yaml"
+                    }
+                ]
+            }
+        ]
+    }
+}

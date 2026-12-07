@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\EolCheckerController;
 use App\Seo\Seo;
 use Illuminate\Support\Facades\Route;
 
@@ -56,6 +57,17 @@ Route::view('/app-security-review', 'app-security-review')
         title: 'Security Review for AI-Built Apps - Chris Mellor',
         description: 'A fixed-price security review for apps built fast, written up in 5 working days, plus a smaller PHP patch and upgrade check.',
     );
+
+Route::get('/php-laravel-end-of-life-checker', [EolCheckerController::class, 'show'])
+    ->name('eol-checker')
+    ->withHead(
+        title: 'PHP & Laravel End of Life Checker - Chris Mellor',
+        description: 'Check whether your PHP and Laravel versions still get security fixes. Pick versions or paste composer.lock to see end of life dates and known advisories.',
+    );
+
+Route::post('/php-laravel-end-of-life-checker', [EolCheckerController::class, 'check'])
+    ->middleware('throttle:20,1')
+    ->name('eol-checker.check');
 
 Route::view('/contact', 'contact')
     ->name('contact')
