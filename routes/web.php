@@ -50,6 +50,13 @@ Route::view('/services/app-rescue', 'services.app-rescue')
         description: "Built fast by a team in a hurry or with AI tools? I find what's exposed or slow, fix it, and can quote to keep the app hosted, backed up and patched.",
     );
 
+Route::view('/services/ai-prototype-to-production', 'services.ai-prototype-to-production')
+    ->name('services.ai-prototype-to-production')
+    ->withHead(
+        title: 'Turn an AI Prototype into a Production App - Chris Mellor',
+        description: 'You have a working demo from Cursor, Claude, Lovable or a similar tool. I turn it into a maintainable production app: auth, data, tests, hosting and backups.',
+    );
+
 Route::view('/app-security-review', 'app-security-review')
     ->name('app-security-review')
     ->withHead(
