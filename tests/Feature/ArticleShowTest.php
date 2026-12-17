@@ -7,8 +7,9 @@ it('opens the PHP 8.2 article with the latest release and the PHP patch check', 
         ->assertOk()
         ->assertSeeInOrder([
             'the latest PHP 8.2 release is',
-            'PHP 8.2.36</a>, released on 19 November 2026.',
+            'PHP 8.2.37</a>, released on 17 December 2026.',
             'href="/app-security-review#php-patch-check"',
+            'What was released on 17 December 2026?',
             'What was released on 19 November 2026?',
         ], escape: false);
 });

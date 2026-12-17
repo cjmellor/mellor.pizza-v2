@@ -1,6 +1,40 @@
-As of 3 December 2026, the latest PHP 8.2 release is [PHP 8.2.36](https://www.php.net/archive/2026.php#2026-11-19-1), released on 19 November 2026. php.net hasn't released a PHP 8.2.37. If you want to know whether your servers run 8.2.36, I offer a [PHP patch and upgrade check](/app-security-review#php-patch-check).
+As of 17 December 2026, the latest PHP 8.2 release is [PHP 8.2.37](https://www.php.net/archive/2026.php#2026-12-17-1), released on 17 December 2026. If you want to know whether your servers run 8.2.37, I offer a [PHP patch and upgrade check](/app-security-review#php-patch-check).
 
 PHP 8.2 stops getting security fixes on 31 December 2026. On 19 November php.net shipped another security release for every supported version, a month after October's php2shell fixes. This is what I check on any PHP server, and what I'd do this week. If you run Laravel, the section for Laravel users near the end covers the extra checks.
+
+## What was released on 17 December 2026?
+
+php.net released [PHP 8.2.37](https://www.php.net/ChangeLog-8.php#8.2.37), [8.3.38](https://www.php.net/ChangeLog-8.php#8.3.38), [8.4.29](https://www.php.net/ChangeLog-8.php#8.4.29), [8.5.14](https://www.php.net/ChangeLog-8.php#8.5.14) and [8.6.1](https://www.php.net/ChangeLog-8.php#8.6.1) on 17 December 2026 at 14:00 UTC ([announcement](https://www.php.net/archive/2026.php#2026-12-17-1)). All five are security releases. The day before, php.net said the highest severity is critical, and that the critical issues "require either non-default configuration or uncommon setups" ([announcement, 16 December](https://www.php.net/archive/2026.php#2026-12-16-1)).
+
+| Branch | Fixed version | Changes                               |
+| ------ | ------------- | ------------------------------------- |
+| 8.2    | 8.2.37        | 15 security fixes, 5 of them critical |
+| 8.3    | 8.3.38        | 15 security fixes, 5 of them critical |
+| 8.4    | 8.4.29        | 15 security fixes, 5 of them critical |
+| 8.5    | 8.5.14        | 15 security fixes, 5 of them critical |
+| 8.6    | 8.6.1         | 15 security fixes, 5 of them critical |
+
+The counts come from the [PHP 8 ChangeLog](https://www.php.net/ChangeLog-8.php). The severities come from each GitHub advisory. Every advisory lists all five branches.
+
+| CVE                                                                                       | Severity | What it is                                                                               |
+| ----------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------- |
+| [CVE-2026-151070](https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph) | Critical | MySQL string escaping bypass with the gb18030 charset, which can lead to SQL injection.  |
+| [CVE-2026-128988](https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp) | Critical | Shell escaping bypass with legacy charsets, which can lead to command injection.         |
+| [CVE-2026-151113](https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q) | Critical | Use-after-free in the PHP Apache module during internal redirects.                       |
+| [CVE-2026-150630](https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r) | Critical | Memory corruption in the PHP Apache module after an included script is aborted.          |
+| [CVE-2026-150691](https://github.com/php/php-src/security/advisories/GHSA-72xx-jh52-448m) | Critical | JIT memory corruption after a process is terminated during a compilation.                |
+| [CVE-2024-8928](https://github.com/php/php-src/security/advisories/GHSA-626f-5vcj-8h2p)   | High     | Temporary files left behind by aborted requests can fill the disk.                       |
+| [CVE-2026-150739](https://github.com/php/php-src/security/advisories/GHSA-2cjx-4p9f-p5vq) | High     | Unbounded loop in `DateTimeZone::getTransitions()`, which can lead to denial of service. |
+| [CVE-2026-150185](https://github.com/php/php-src/security/advisories/GHSA-m3cg-vcm6-v2vc) | High     | Stale multibyte state in shell escaping can hang requests on thread-safe (ZTS) builds.   |
+| [CVE-2026-150690](https://github.com/php/php-src/security/advisories/GHSA-846w-7xwm-8x7c) | Moderate | OPcache shared cache type confusion can crash PHP workers.                               |
+| [CVE-2026-151083](https://github.com/php/php-src/security/advisories/GHSA-588p-2r25-9crr) | Moderate | Mysqlnd over-reads in greeting and column definition packets.                            |
+| [CVE-2026-151112](https://github.com/php/php-src/security/advisories/GHSA-jh9v-8282-q3w8) | Moderate | PDO Firebird BLOB fetch can return uninitialized memory.                                 |
+| [CVE-2026-151055](https://github.com/php/php-src/security/advisories/GHSA-m3cq-rxj5-32q9) | Moderate | SOAP WSDL schema attribute that refers to itself can crash PHP.                          |
+| [CVE-2026-151056](https://github.com/php/php-src/security/advisories/GHSA-2j6r-mvv5-p6pf) | Moderate | SOAP WSDL schema group references resolved without a depth limit can crash PHP.          |
+| [CVE-2026-150728](https://github.com/php/php-src/security/advisories/GHSA-8mvj-9vcm-2r68) | Moderate | Session files handler leaks path existence in strict mode.                               |
+| [CVE-2026-150387](https://github.com/php/php-src/security/advisories/GHSA-q8fm-p8fx-h6r6) | Moderate | XSS in the PHP-FPM sample status page, through status values inserted as HTML.           |
+
+If you can't update straight away, three advisories give temporary measures. For the JIT issue, CVE-2026-150691, disabling the JIT with `opcache.jit=disable` or `opcache.jit_buffer_size=0` removes it. For the gb18030 MySQL issue, CVE-2026-151070, the advisory suggests utf8mb4 as the connection character set where possible. For the Apache internal redirect issue, CVE-2026-151113, it suggests Apache's built-in or static error responses instead of PHP-backed `ErrorDocument` handlers. It notes that this doesn't cover every internal redirect. Moving PHP to PHP-FPM avoids both Apache module issues. Update to the fixed release when you can.
 
 ## What was released on 19 November 2026?
 
