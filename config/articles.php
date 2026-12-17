@@ -18,7 +18,7 @@ return [
             'h1' => 'PHP 8.2 end of life and the November 2026 security release: what to check',
             'description' => 'PHP 8.2 security fixes end on 31 December 2026. What the 19 November PHP security release fixed, how to check your servers, and how to upgrade, with extra checks for Laravel.',
             'published_at' => '2026-11-19T14:20:00+00:00',
-            'updated_at' => '2026-12-03T10:00:00+00:00',
+            'updated_at' => '2026-12-17T15:00:00+00:00',
             'published' => true,
         ],
         'php-8-6-laravel' => [
