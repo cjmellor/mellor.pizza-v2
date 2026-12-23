@@ -27,7 +27,7 @@ final class Seo
         'services.laravel-php-contractor' => '2026-11-19',
         'services.app-rescue' => '2026-12-23',
         'services.laravel-php-upgrades' => '2026-12-07',
-        'services.ai-prototype-to-production' => '2026-12-07',
+        'services.ai-prototype-to-production' => '2026-12-23',
         'app-security-review' => '2026-11-19',
         'contact' => '2026-11-19',
         'privacy' => '2026-11-19',

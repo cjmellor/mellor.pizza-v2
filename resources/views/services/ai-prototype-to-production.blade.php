@@ -130,8 +130,8 @@
                         </tr>
                         <tr>
                             <th scope="row">First step</th>
-                            <td>I read the prototype, and we agree what production needs</td>
-                            <td>The app security review</td>
+                            <td>A conversation, then I read the prototype and we agree what production needs</td>
+                            <td>A conversation, then the app security review if it applies</td>
                         </tr>
                         <tr>
                             <th scope="row">What you get</th>

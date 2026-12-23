@@ -104,7 +104,7 @@ it('lists the page in the sitemap with a lastmod and in llms.txt under Services'
         $lastmods[(string) $url->loc] = (string) $url->lastmod;
     }
 
-    expect($lastmods)->toHaveKey('https://mellor.pizza/services/ai-prototype-to-production', '2026-12-07');
+    expect($lastmods)->toHaveKey('https://mellor.pizza/services/ai-prototype-to-production', '2026-12-23');
 
     $llms = $this->get('/llms.txt')->assertOk()->getContent();
 
