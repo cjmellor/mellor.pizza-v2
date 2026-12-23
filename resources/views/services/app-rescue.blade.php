@@ -3,15 +3,21 @@
 
     $situations = [
         'The app is live and people are signing up, but nobody has checked who can read what in the database.',
-        'Keys or tokens may have ended up in the browser or the repo.',
-        'You\'re not sure the backups exist, or whether one has ever been restored.',
-        'Pages are getting slower as the data grows.',
+        'Keys, tokens or other secrets are in the repo or the browser.',
+        'You\'re not sure the backups exist, or nobody has ever test-restored one.',
+        'The developer who built it left without a handover.',
+        'There are no tests, so you can\'t tell what a change will break.',
+        'Someone deploys by hand, and each release is a risk.',
+        'It runs a PHP or Laravel version that is past end of life.',
+        'Pages load whole tables, so they get slower as the data grows.',
+        'Queued jobs keep failing.',
+        'Nobody understands how the hosting is set up.',
     ];
 
     $faqs = [
         [
             'question' => 'Do I have to start with the review?',
-            'answer' => 'Yes. I need to read the code before I can give you a price for the fixes. The review is a fixed $750, and that fee comes off the fix work if you go ahead with me.',
+            'answer' => 'No. We start with a conversation about the app. If you want fixes, I need to read the code before I can give you a price for them, and the review is how I do that. The review is a fixed $750, and that fee comes off the fix work if you go ahead with me. If you only need PHP checked and an upgrade plan, the [PHP patch and upgrade check](' . route('app-security-review') . '#php-patch-check) covers that instead.',
         ],
         [
             'question' => 'Is this a penetration test?',
@@ -75,7 +81,7 @@
         >
             <flux:text class="copy">
                 This is for live Laravel or PHP apps that were built quickly and haven't had a proper security, performance or hosting
-                check.
+                check. These are common signs that an app needs rescuing:
             </flux:text>
             <x-card>
                 <ul class="list-bullets text-[15px]/[1.7]">
@@ -84,6 +90,13 @@
                     @endforeach
                 </ul>
             </x-card>
+            {{-- format-ignore-start --}}
+            <flux:text class="copy">
+                A prototype that isn't in production yet belongs on
+                <flux:link href="{{ route('services.ai-prototype-to-production') }}" wire:navigate.hover>AI prototype to production</flux:link>,
+                and a live app that's already in trouble belongs here.
+            </flux:text>
+            {{-- format-ignore-end --}}
         </x-section>
 
         <x-section
@@ -91,8 +104,8 @@
             label="02"
         >
             <flux:text class="copy">
-                I start with the fixed-price security review, we agree which fixes to make, I make them, and I hand over the code, repo,
-                keys and accounts.
+                We talk about the app first. I do the written review or check that applies, then quote for the work. Once we agree what to
+                do, I do it and hand over the code, repo, keys and accounts.
             </flux:text>
             <ul
                 class="grid gap-4 sm:grid-cols-2"
@@ -114,8 +127,7 @@
                         heading="Performance"
                         icon="database"
                     >
-                        Slow queries and pages that load too much. At PoweredByRental I rebuilt an invoice picker that loaded all ~240,000
-                        invoices every time it opened, so it now searches on the server a page at a time.
+                        Slow queries and pages that load too much. I find them and change them to fetch only the data they need.
                     </x-card>
                 </li>
                 <li class="flex">
@@ -146,17 +158,22 @@
             title="How does a rescue start?"
             label="03"
         >
-            <flux:text class="copy">It starts with the $750 app security review and a written report in 5 working days.</flux:text>
+            <flux:text class="copy">
+                It starts with a conversation. If a written review or check applies, I do that next. Then I send you a quote.
+            </flux:text>
             <ol class="list-decimal space-y-2 ps-5 text-[15px]/[1.7]">
+                <li>You tell me what the app does, what it's built with and what's worrying you.</li>
                 {{-- format-ignore-start --}}
                 <li>
-                    I do the
+                    If you want fixes, I do the
                     <flux:link href="{{ route('app-security-review') }}" wire:navigate.hover>app security review</flux:link>:
                     $750 fixed, with a written report in 5 working days, every issue ranked, and a fix estimate for each. The price is in
                     US dollars. I'm happy to quote the same amount in GBP, euro, or your local currency if that's easier.
+                    If you only need PHP checked and an upgrade plan, I do the
+                    <flux:link href="{{ route('app-security-review') }}#php-patch-check">PHP patch and upgrade check</flux:link> instead.
                 </li>
                 {{-- format-ignore-end --}}
-                <li>We agree which fixes to make, using those estimates.</li>
+                <li>I quote for the fixes, the upgrade or the contract work, and we agree what to do.</li>
                 <li>I make the fixes and review each one before it lands. If you hire me for the fixes, the $750 comes off the bill.</li>
                 <li>If you want, I can quote for keeping the app hosted, backed up and patched afterwards.</li>
             </ol>
@@ -217,7 +234,7 @@
                     >
                         App security review
                     </flux:link>
-                    is the $750 review that a rescue starts with.
+                    is the $750 review I do before I quote for fixes.
                 </li>
                 <li>
                     <flux:link
