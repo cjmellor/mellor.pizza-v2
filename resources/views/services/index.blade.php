@@ -10,6 +10,13 @@
             'price' => null,
         ],
         [
+            'icon' => 'package',
+            'heading' => 'Laravel and PHP upgrades',
+            'situation' => 'Your Laravel or PHP app is behind a supported version, or still on PHP 8.2, and you want the upgrade done for you.',
+            'route' => 'services.laravel-php-upgrades',
+            'price' => null,
+        ],
+        [
             'icon' => 'shield',
             'heading' => 'App rescue',
             'situation' => 'Your app was built fast, it\'s live, and you\'re worried about what\'s exposed, slow or not backed up.',
@@ -39,7 +46,7 @@
         'Where' => 'Remote, with clients worldwide. I work flexibly across time zones and can adapt to your team\'s working hours, whether you\'re in the UK, EU or US.',
         'Main stack' => 'Laravel, PHP 8, Livewire, Vue.js, Inertia.js, Alpine.js, Tailwind CSS',
         'Testing and delivery' => 'Pest, PHPUnit, CI, Docker',
-        'Services' => 'Laravel & PHP contracting, app rescue, app security review, PHP patch and upgrade check',
+        'Services' => 'Laravel & PHP contracting, Laravel and PHP upgrades, app rescue, app security review, PHP patch and upgrade check',
         'Pricing' => 'Security review $750 fixed. PHP patch and upgrade check $295 fixed. I can quote in GBP, euro, or your local currency.',
         'Availability' => 'Available now',
         'Response time' => 'Same day',

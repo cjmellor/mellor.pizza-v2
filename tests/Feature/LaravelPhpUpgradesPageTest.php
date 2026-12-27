@@ -83,6 +83,40 @@ it('lists the page in the sitemap and under Services in llms.txt', function () {
     expect($services)->toContain('- [Laravel Upgrade Service - Chris Mellor](https://mellor.pizza/services/laravel-php-upgrades)');
 });
 
+it('is linked from its own card on the services page, between contracting and app rescue', function () {
+    $html = $this->get('/services')->assertOk()->getContent();
+    $page = HTMLDocument::createFromString($html, LIBXML_NOERROR);
+
+    $cards = collect($page->querySelectorAll('main ul[role="list"] > li'))
+        ->mapWithKeys(function (Dom\Element $card): array {
+            $url = parse_url($card->querySelector('a[href]')->getAttribute('href'));
+
+            return [mb_trim($card->querySelector('h3')->textContent) => $url['path'].(isset($url['fragment']) ? "#{$url['fragment']}" : '')];
+        });
+
+    expect($cards->all())->toBe([
+        'Laravel & PHP contracting' => '/services/laravel-php-contractor',
+        'Laravel and PHP upgrades' => '/services/laravel-php-upgrades',
+        'App rescue' => '/services/app-rescue',
+        'App security review' => '/app-security-review',
+        'PHP patch and upgrade check' => '/app-security-review#php-patch-check',
+    ])->and($page->querySelector('main dl')->textContent)
+        ->toContain('Laravel & PHP contracting, Laravel and PHP upgrades, app rescue, app security review, PHP patch and upgrade check');
+});
+
+it('is linked from the upgrade guide FAQ, next to the patch check', function () {
+    $html = $this->get('/articles/upgrade-php-version-laravel')->assertOk()->getContent();
+    $page = HTMLDocument::createFromString($html, LIBXML_NOERROR);
+
+    $question = collect($page->querySelectorAll('h3'))
+        ->first(fn (Dom\Element $heading): bool => mb_trim($heading->textContent) === 'Can you do the upgrade for me?');
+    $links = collect($question->nextElementSibling->querySelectorAll('a'))
+        ->map(fn (Dom\Element $link): string => $link->getAttribute('href'));
+
+    expect($links->all())->toBe(['/app-security-review#php-patch-check', '/services/laravel-php-upgrades'])
+        ->and($page->querySelectorAll('main a[href="/services/laravel-php-contractor"]'))->toHaveCount(2);
+});
+
 it('leaves the pages on content hold untouched', function () {
     $base = Process::run(['git', 'merge-base', 'HEAD', 'origin/main']);
 

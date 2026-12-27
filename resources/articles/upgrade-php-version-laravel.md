@@ -328,7 +328,7 @@ Only if your Laravel version doesn't support the PHP version you want. Laravel 1
 
 ### Can you do the upgrade for me?
 
-Yes. The [PHP patch and upgrade check](/app-security-review#php-patch-check) gives you a written plan, and I can do the work as a [Laravel and PHP contractor](/services/laravel-php-contractor).
+Yes. The [PHP patch and upgrade check](/app-security-review#php-patch-check) gives you a written plan, and I can do the upgrade through my [Laravel and PHP upgrades](/services/laravel-php-upgrades) service.
 
 ## Sources
 
