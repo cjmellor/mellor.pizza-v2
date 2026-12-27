@@ -23,7 +23,7 @@ final class Seo
         'homepage' => '2026-11-20',
         'cv' => '2026-11-19',
         'portfolio' => '2026-12-03',
-        'services' => '2026-12-03',
+        'services' => '2026-12-27',
         'services.laravel-php-contractor' => '2026-11-19',
         'services.app-rescue' => '2026-12-23',
         'services.laravel-php-upgrades' => '2026-12-07',
