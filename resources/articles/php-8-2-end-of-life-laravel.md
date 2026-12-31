@@ -1,6 +1,14 @@
-As of 17 December 2026, the latest PHP 8.2 release is [PHP 8.2.37](https://www.php.net/archive/2026.php#2026-12-17-1), released on 17 December 2026. If you want to know whether your servers run 8.2.37, I offer a [PHP patch and upgrade check](/app-security-review#php-patch-check).
+PHP 8.2 reached end of life on 31 December 2026. The final PHP 8.2 release was [PHP 8.2.37](https://www.php.net/archive/2026.php#2026-12-17-1), released on 17 December 2026. If you want to know whether your servers run 8.2.37, I offer a [PHP patch and upgrade check](/app-security-review#php-patch-check).
 
-PHP 8.2 stops getting security fixes on 31 December 2026. On 19 November php.net shipped another security release for every supported version, a month after October's php2shell fixes. This is what I check on any PHP server, and what I'd do this week. If you run Laravel, the section for Laravel users near the end covers the extra checks.
+On 19 November php.net shipped another security release for every supported version, a month after October's php2shell fixes. This article covers that release and the one on 17 December, what I check on any PHP server, and how to move off 8.2. If you run Laravel, the section for Laravel users near the end covers the extra checks.
+
+## What to do now 8.2 is end of life
+
+php.net no longer releases security fixes for PHP 8.2. PHP 8.2.37 has the last fixes php.net will publish for this branch.
+
+First, confirm which PHP version serves your web requests. It can differ from the version that `php -v` shows. Then move to PHP 8.4 or 8.5. The later sections cover both steps. If you'd rather have the upgrade done for you, I offer [Laravel and PHP upgrades](/services/laravel-php-upgrades).
+
+Some distros and vendors offer extended support for PHP 8.2. That support covers PHP itself only. It doesn't cover your framework, CMS or Composer packages.
 
 ## What was released on 17 December 2026?
 

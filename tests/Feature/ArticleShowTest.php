@@ -2,16 +2,24 @@
 
 declare(strict_types=1);
 
-it('opens the PHP 8.2 article with the latest release and the PHP patch check', function () {
-    $this->get('/articles/php-8-2-end-of-life-laravel')
+it('opens the PHP 8.2 article with the end of life date, the final release and what to do now', function () {
+    $html = $this->get('/articles/php-8-2-end-of-life-laravel')
         ->assertOk()
         ->assertSeeInOrder([
-            'the latest PHP 8.2 release is',
+            'PHP 8.2 reached end of life on 31 December 2026.',
             'PHP 8.2.37</a>, released on 17 December 2026.',
             'href="/app-security-review#php-patch-check"',
+            'What to do now 8.2 is end of life',
+            'href="/services/laravel-php-upgrades"',
             'What was released on 17 December 2026?',
             'What was released on 19 November 2026?',
-        ], escape: false);
+        ], escape: false)
+        ->assertDontSee('stops getting security fixes')
+        ->getContent();
+
+    $links = Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR)->querySelectorAll('a[href$="/services/laravel-php-upgrades"]');
+
+    expect($links)->toHaveCount(1);
 });
 
 it('opens the PHP 8.6 article with the Laravel support answer', function () {
