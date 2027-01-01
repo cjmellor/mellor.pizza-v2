@@ -18,7 +18,7 @@ return [
             'h1' => 'PHP 8.2 end of life and the November 2026 security release: what to check',
             'description' => 'PHP 8.2 reached end of life on 31 December 2026, and PHP 8.2.37 is the last 8.2 release. How to check which PHP your servers run, and upgrade PHP and Laravel.',
             'published_at' => '2026-11-19T14:20:00+00:00',
-            'updated_at' => '2026-12-31T15:00:00+00:00',
+            'updated_at' => '2027-01-01T04:30:00+00:00',
             'published' => true,
         ],
         'php-8-6-laravel' => [
@@ -49,9 +49,9 @@ return [
             'title' => 'How to Upgrade PHP Version in Laravel: 8.2 to 8.4 (2026)',
             'short_title' => 'Upgrade PHP version in Laravel',
             'h1' => 'How to upgrade PHP version in Laravel',
-            'description' => 'Move a Laravel app off PHP 8.2 before security fixes end on 31 December 2026. Which PHP your Laravel version supports, the steps, and how to roll back.',
+            'description' => 'Move a Laravel app off PHP 8.2, which reached end of life on 31 December 2026. Which PHP your Laravel version supports, the steps, and how to roll back.',
             'published_at' => '2026-12-07T10:00:00+00:00',
-            'updated_at' => '2026-12-07T10:00:00+00:00',
+            'updated_at' => '2027-01-01T04:30:00+00:00',
             'published' => true,
             'how_to' => [
                 'name' => 'How to upgrade the PHP version of a Laravel app',

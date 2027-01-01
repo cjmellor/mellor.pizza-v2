@@ -47,7 +47,7 @@
         ],
         [
             'question' => 'What if we\'re still on PHP 8.2?',
-            'answer' => 'PHP 8.2 gets security fixes until 31 December 2026, then none. The check tells you what\'s blocking a move to 8.4 or 8.5 and the order to do it in.',
+            'answer' => 'PHP 8.2 reached end of life on 31 December 2026 and gets no more security fixes. The check tells you what\'s blocking a move to 8.4 or 8.5 and the order to do it in.',
         ],
     ];
 
@@ -150,7 +150,7 @@
                 </flux:text>
                 <flux:text class="copy">
                     It's for teams who saw a PHP security release, such as October's php2shell fixes, and aren't sure their servers picked
-                    it up. It's also for teams still on PHP 8.2, which stops getting security fixes on 31 December 2026.
+                    it up. It's also for teams still on PHP 8.2, which stopped getting security fixes on 31 December 2026.
                 </flux:text>
             </div>
 
@@ -170,7 +170,7 @@
                     </li>
                     <li>
                         <strong>End-of-life dates.</strong>
-                        PHP 8.2 security support ends on 31 December 2026. Laravel 11 security fixes ended on 12 March 2026.
+                        PHP 8.2 security fixes ended on 31 December 2026. Laravel 11 security fixes ended on 12 March 2026.
                     </li>
                     <li>
                         <strong>Risky php.ini settings.</strong>

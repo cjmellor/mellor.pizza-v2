@@ -80,12 +80,12 @@
         {{-- format-ignore-start --}}
         <x-section title="Key takeaways" label="01">
             <ol class="list-decimal space-y-2 ps-5 text-[15px]/[1.7]">
-                <li>PHP 8.2 gets its last security fixes on 31 December 2026, according to <flux:link href="https://www.php.net/supported-versions.php">php.net's supported versions page</flux:link>. My <flux:link href="{{ $eolArticle }}" wire:navigate.hover>PHP 8.2 article</flux:link> covers what to check.</li>
+                <li>PHP 8.2 reached end of life on 31 December 2026 and gets no more security fixes. It's no longer on <flux:link href="https://www.php.net/supported-versions.php">php.net's supported versions page</flux:link>. My <flux:link href="{{ $eolArticle }}" wire:navigate.hover>PHP 8.2 article</flux:link> covers what to check.</li>
                 <li>Check the versions you actually run before you plan the jump. Use the <flux:link href="{{ $checker }}">PHP and Laravel end-of-life checker</flux:link>, or book the <flux:link href="{{ $patchCheck }}">PHP patch and upgrade check</flux:link>.</li>
                 <li>Upgrades go wrong when several major versions move at once with no tests. I stage the work and keep a rollback path.</li>
                 <li>To do it yourself, follow the <flux:link href="{{ $guide }}">step-by-step upgrade guide</flux:link>. This page is for when you want the work done for you.</li>
             </ol>
-            <flux:text class="text-body text-sm">Dates checked against php.net on 7 December 2026.</flux:text>
+            <flux:text class="text-body text-sm">Dates checked against php.net on 1 January 2027.</flux:text>
         </x-section>
         {{-- format-ignore-end --}}
 
@@ -106,7 +106,7 @@
                         heading="Security support ends"
                     >
                         When a PHP version reaches end of life, php.net stops releasing fixes for it, security fixes included. PHP 8.2
-                        reaches that point on 31 December 2026.
+                        reached that point on 31 December 2026.
                     </x-card>
                 </li>
                 <li class="flex">

@@ -169,7 +169,7 @@
                 <flux:link href="{{ route('app-security-review') }}#php-patch-check">PHP patch and upgrade check</flux:link>,
                 written up within one working day. It covers the PHP and Laravel versions on each server and in each Docker image,
                 whether the server is actually patched, end-of-life dates, risky php.ini settings, and which PHP version to move to.
-                A larger upgrade, such as leaving PHP 8.2 before its security fixes end on 31 December 2026, is quoted after that.
+                A larger upgrade, such as leaving PHP 8.2, is quoted after that.
                 If you book the upgrade work or the full security review within 30 days, the $295 comes off that bill.
             </flux:text>
             {{-- format-ignore-end --}}

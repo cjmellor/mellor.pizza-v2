@@ -2,11 +2,11 @@ To upgrade the PHP version of a Laravel app, check which PHP versions your Larav
 
 This guide is for Laravel apps. Most steps also work for any PHP app, such as plain PHP or Symfony.
 
-PHP 8.2 gets its last security fix on 31 December 2026. My article on [PHP 8.2 end of life and the November 2026 security release](/articles/php-8-2-end-of-life-laravel) covers what that date means for your servers. This page covers the upgrade itself.
+PHP 8.2 reached end of life on 31 December 2026. My article on [PHP 8.2 end of life and the November 2026 security release](/articles/php-8-2-end-of-life-laravel) covers what that means for your servers. This page covers the upgrade itself.
 
 ## Key takeaways
 
-1. PHP 8.2 gets its last security fix on 31 December 2026. PHP 8.4 gets security fixes until 31 December 2028, and PHP 8.5 until 31 December 2029 ([php.net](https://www.php.net/supported-versions.php)).
+1. PHP 8.2 reached end of life on 31 December 2026 and gets no more security fixes. PHP 8.4 gets security fixes until 31 December 2028, and PHP 8.5 until 31 December 2029 ([php.net](https://www.php.net/supported-versions.php)).
 2. Laravel 11 runs on PHP 8.2 to 8.4, and Laravel 12 on PHP 8.2 to 8.5. Laravel 13 needs PHP 8.3 or newer ([Laravel release notes](https://laravel.com/docs/13.x/releases)).
 3. A move from PHP 8.2 to 8.5 crosses three migration guides: 8.3, 8.4 and 8.5.
 4. Keep the old PHP version installed until the new one has run clean in production. Rollback is then a config switch.
@@ -38,13 +38,13 @@ PHP's own support dates, from [php.net](https://www.php.net/supported-versions.p
 | 8.4        | 31 December 2026     | 31 December 2028       |
 | 8.5        | 31 December 2027     | 31 December 2029       |
 
-I checked these versions and dates on 7 December 2026.
+I checked these versions and dates on 7 December 2026, and the PHP dates again on 1 January 2027.
 
 ## Which PHP version should I upgrade my Laravel app to?
 
 Pick the newest PHP version that your Laravel version and every package support. For most apps that leave PHP 8.2, that's PHP 8.5 on Laravel 12 or 13, or PHP 8.4 on Laravel 11.
 
-PHP 8.5 gets security fixes until 31 December 2029, a year longer than PHP 8.4. Active support for PHP 8.4 ends on 31 December 2026, so from 2027 it gets security fixes only. On Laravel 12, the PHP version for most apps is 8.5.
+PHP 8.5 gets security fixes until 31 December 2029, a year longer than PHP 8.4. Active support for PHP 8.4 ended on 31 December 2026, so it now gets security fixes only. On Laravel 12, the PHP version for most apps is 8.5.
 
 PHP 8.6 came out on 19 November 2026, but Laravel 13 doesn't list it yet. Wait for Laravel to list it before you move production. My [PHP 8.6 for Laravel article](/articles/php-8-6-laravel) covers what to check first.
 
@@ -304,17 +304,17 @@ When the php2shell PHP vulnerability landed, I flagged it to my client's team on
 
 ### Is PHP 8.2 still supported?
 
-Only for security fixes, and only until 31 December 2026. After that date, the PHP project releases no fixes for PHP 8.2 at all.
+No. PHP 8.2 reached end of life on 31 December 2026. The PHP project no longer releases fixes for it, security fixes included.
 
 ### Is PHP 8.4 still supported?
 
-Yes. Active support for PHP 8.4 ends on 31 December 2026, and security fixes continue until 31 December 2028.
+Yes, for security fixes only. Active support for PHP 8.4 ended on 31 December 2026, and security fixes continue until 31 December 2028.
 
 ### Can I upgrade straight from PHP 8.2 to 8.5?
 
 Yes, if your Laravel version and your packages support PHP 8.5. You don't need to install 8.3 and 8.4 on the way. Read all three migration guides, because the changes in each one apply to you.
 
-### Will my Laravel app stop working on 1 January 2027?
+### Will my Laravel app stop working on PHP 8.2?
 
 No. PHP 8.2 keeps running, but it gets no more security fixes, so a new PHP bug stays open on your servers. My [PHP 8.2 end of life article](/articles/php-8-2-end-of-life-laravel) covers the risk.
 
@@ -332,7 +332,7 @@ Yes. The [PHP patch and upgrade check](/app-security-review#php-patch-check) giv
 
 ## Sources
 
-I checked every version, date and command on this page on 7 December 2026, against these sources:
+I checked every version, date and command on this page on 7 December 2026, and the PHP support dates again on 1 January 2027, against these sources:
 
 - [PHP supported versions](https://www.php.net/supported-versions.php) on php.net
 - php.net's migration guides for [PHP 8.3](https://www.php.net/manual/en/migration83.php), [PHP 8.4](https://www.php.net/manual/en/migration84.php) and [PHP 8.5](https://www.php.net/manual/en/migration85.php)

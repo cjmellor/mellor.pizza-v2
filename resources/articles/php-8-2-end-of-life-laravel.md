@@ -105,7 +105,7 @@ If you're on PHP 8.5 and can't update today, set `zend.exception_ignore_args = 1
 
 The bigger risk is October's release. If you haven't installed PHP 8.2.35, 8.3.36, 8.4.27 or 8.5.12, you're still exposed to php2shell. That's two critical bugs that allow unauthenticated remote code execution, [CVE-2026-109618](https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w) and [CVE-2026-109619](https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp). php.net named PHP-FPM, Apache with mod_php, php-cgi, FrankenPHP and LiteSpeed as at risk, with mod_php the highest ([advisory, 21 October](https://www.php.net/archive/2026.php#2026-10-21-5)). CISA added both bugs to its Known Exploited Vulnerabilities catalogue on 26 October ([CISA alert](https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching)).
 
-PHP 8.1 and older no longer receive updates from the PHP project. For php2shell, php.net also published minimal source backports for 7.4, 8.0 and 8.1, for people who build PHP themselves. Otherwise you depend on your distro or an LTS vendor.
+PHP 8.2 and older no longer receive updates from the PHP project. For php2shell, php.net also published minimal source backports for 7.4, 8.0 and 8.1, for people who build PHP themselves. Otherwise you depend on your distro or an LTS vendor.
 
 ## How do I check which PHP version my server actually runs?
 
@@ -157,18 +157,18 @@ Few apps use upload progress. The feature stores the progress of a file upload i
 session.upload_progress.enabled = 0
 ```
 
-## When does PHP 8.2 reach end of life?
+## When did PHP 8.2 reach end of life?
 
-Security fixes for PHP 8.2 end on 31 December 2026. After that, the PHP project releases no fixes for it at all. That's what PHP 8.2 EOL means in practice.
+PHP 8.2 reached end of life on 31 December 2026, when its security support ended. The PHP project no longer releases fixes for it at all. That's what PHP 8.2 EOL means in practice.
 
-These are the PHP supported versions, from [php.net](https://www.php.net/supported-versions.php):
+These are the PHP versions that are still supported, from [php.net](https://www.php.net/supported-versions.php):
 
 | Branch | Active support until | Security support until |
 | ------ | -------------------- | ---------------------- |
-| 8.2    | 31 December 2024     | 31 December 2026       |
 | 8.3    | 31 December 2025     | 31 December 2027       |
 | 8.4    | 31 December 2026     | 31 December 2028       |
 | 8.5    | 31 December 2027     | 31 December 2029       |
+| 8.6    | 31 December 2028     | 31 December 2030       |
 
 Some distros and LTS vendors offer extended support for PHP after its end of support. That support covers PHP itself, not your framework, CMS or Composer packages. Check their support dates too.
 
@@ -180,7 +180,7 @@ php2shell is an example. OpenAI says [Calif found a critical flaw using GPT-5.6 
 
 It isn't only PHP. On 21 October, the day of the PHP fixes, Node.js fixed an out-of-bounds write in its bundled Brotli decoder, [CVE-2026-111497](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases), and its advisory credits OpenAI Codex Security with the report. Andi Gutmans, one of PHP's original co-authors, [made this point on 18 November](https://x.com/andigutmans/status/2123100688385523903). His view is that the pattern is showing up across runtimes, not in PHP alone.
 
-The gap between a fix and a working exploit is getting shorter. The PHP that serves production often lags behind php.net, on managed servers, in Docker images and in distro packages. That's why I check what's running, as in the section on checking your version. On PHP 8.2 after 31 December, there won't be a fix to apply at all.
+The gap between a fix and a working exploit is getting shorter. The PHP that serves production often lags behind php.net, on managed servers, in Docker images and in distro packages. That's why I check what's running, as in the section on checking your version. On PHP 8.2, there won't be a fix to apply at all.
 
 ## Should I upgrade PHP 8.2 to 8.4 or 8.5?
 
@@ -203,7 +203,7 @@ On a server that runs several PHP versions, install 8.4 or 8.5 next to 8.2, then
 
 ## What about PHP 8.6?
 
-php.net [announced PHP 8.6.0](https://www.php.net/archive/2026.php#2026-11-19-5) on 19 November 2026. It's new, so I wouldn't move production onto it the same week. Wait until your packages and your hosting support it. Wait for the first patch releases too. If you're leaving 8.2 now, move to 8.4 or 8.5.
+php.net [announced PHP 8.6.0](https://www.php.net/archive/2026.php#2026-11-19-5) on 19 November 2026. The first patch release, 8.6.1, followed on 17 December. It's still new, so don't move production onto it until your packages and your hosting support it. If you're leaving 8.2 now, move to 8.4 or 8.5.
 
 My [PHP 8.6 for Laravel article](/articles/php-8-6-laravel) covers what's new in 8.6, what might break, and how to check whether an app is ready.
 
