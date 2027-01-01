@@ -271,7 +271,7 @@
                 <li>The <flux:link href="{{ $checker }}">PHP and Laravel end-of-life checker</flux:link> shows when your versions stop getting fixes.</li>
                 <li>The <flux:link href="{{ $patchCheck }}">PHP patch and upgrade check</flux:link> tells you what each server runs and what to upgrade to.</li>
                 <li>My <flux:link href="{{ $eolArticle }}" wire:navigate.hover>PHP 8.2 article</flux:link> covers the dates and the latest fixes.</li>
-                <li><flux:link href="{{ route('articles.show', 'php-8-6-laravel') }}" wire:navigate.hover>PHP 8.6 for Laravel</flux:link> says whether Laravel supports PHP 8.6 yet.</li>
+                <li><flux:link href="{{ route('articles.show', 'php-8-6-laravel') }}" wire:navigate.hover>PHP 8.6 for Laravel</flux:link> covers which Laravel versions support PHP 8.6 and what to check first.</li>
                 <li><flux:link href="{{ route('services.laravel-php-contractor') }}" wire:navigate.hover>Laravel and PHP contracting</flux:link> is for work beyond the upgrade.</li>
                 <li><flux:link href="{{ route('services.app-rescue') }}" wire:navigate.hover>App rescue</flux:link> is for live apps that were built in a hurry.</li>
             </ul>

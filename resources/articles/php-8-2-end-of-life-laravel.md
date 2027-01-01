@@ -230,7 +230,7 @@ Laravel's own support dates matter as much as PHP's. From Laravel's [support pol
 | ------- | ---------- | -------------------- |
 | 11      | 8.2 to 8.4 | 12 March 2026        |
 | 12      | 8.2 to 8.5 | 24 February 2027     |
-| 13      | 8.3 to 8.5 | 17 March 2028        |
+| 13      | 8.3 to 8.6 | 17 March 2028        |
 
 An app on Laravel 11 hasn't had framework security fixes since 12 March 2026, and it can't move past PHP 8.4. Laravel 12 and 13 both run on PHP 8.4 and 8.5. Extended PHP support from a distro or LTS vendor doesn't cover Laravel.
 

@@ -1,26 +1,26 @@
-No Laravel version supports PHP 8.6 yet. As of 3 December 2026, the [Laravel support table](https://laravel.com/docs/13.x/releases#support-policy) lists PHP 8.3 to 8.5 for Laravel 13 and PHP 8.2 to 8.5 for Laravel 12. Laravel 11 stops at PHP 8.4.
+Laravel 13 supports PHP 8.6. As of 1 January 2027, the [Laravel support table](https://laravel.com/docs/13.x/releases#support-policy) lists PHP 8.3 to 8.6 for Laravel 13. Laravel 12 stops at PHP 8.5, and Laravel 11 at PHP 8.4.
 
-PHP 8.6.0 came out on 19 November 2026. Until Laravel lists 8.6, I wouldn't move a production Laravel app onto it, even if Composer lets you install it. If you're still on PHP 8.2, that's the more urgent upgrade, because [PHP 8.2 stops getting security fixes on 31 December 2026](/articles/php-8-2-end-of-life-laravel).
+PHP 8.6.0 came out on 19 November 2026, and 8.6.1 followed on 17 December with security fixes. If you run Laravel 13, you can plan the move once your packages and your host support 8.6. On Laravel 12 or older, I wouldn't move production onto it, even if Composer lets you install it. If you're still on PHP 8.2, that's the more urgent upgrade, because [PHP 8.2 reached end of life on 31 December 2026](/articles/php-8-2-end-of-life-laravel).
 
 The rest of this article covers the PHP 8.6 features you're likely to use in a Laravel app, the changes that can break one, and a checklist for the upgrade.
 
 ## Is PHP 8.6 out, and does Laravel support it yet?
 
-PHP 8.6 is out, and Laravel doesn't list it yet.
+PHP 8.6 is out, and Laravel 13 supports it.
 
 php.net [announced PHP 8.6.0](https://www.php.net/archive/2026.php#2026-11-19-5) on 19 November 2026. Its [supported versions page](https://www.php.net/supported-versions.php) gives 8.6 active support until 31 December 2028 and security fixes until 31 December 2030.
 
-The [Laravel support table](https://laravel.com/docs/13.x/releases#support-policy) lists PHP 8.3 to 8.5 for Laravel 13, and PHP 8.2 to 8.5 for Laravel 12. Laravel 13's own [test workflow](https://github.com/laravel/framework/blob/13.x/.github/workflows/tests.yml) runs its full test matrix on 8.3, 8.4 and 8.5, plus one extra job on 8.6. That job doesn't make 8.6 supported. The support table decides that, and it doesn't list 8.6. I last checked the php.net pages, the support table and the workflow on 3 December 2026 at about 09:50 UTC.
+The [Laravel support table](https://laravel.com/docs/13.x/releases#support-policy) lists PHP 8.3 to 8.6 for Laravel 13, and PHP 8.2 to 8.5 for Laravel 12. Laravel added 8.6 to the table on 11 December 2026. Laravel 13's own [test workflow](https://github.com/laravel/framework/blob/13.x/.github/workflows/tests.yml) runs its full test matrix on 8.3, 8.4 and 8.5, plus one job on 8.6 for Linux and one for Windows. The Windows job is still marked as experimental. I last checked the php.net pages, the support table and the workflow on 1 January 2027.
 
-Composer is a separate question. `laravel/framework` 13.x requires `"php": "^8.3"`, and under Composer's rules that range includes 8.6. So Composer won't stop you. That isn't the same as Laravel supporting 8.6, and your other packages may still block it. On this site, which runs Laravel 13.20, `composer why-not php 8.6.0` listed three packages: `brianium/paratest`, `nette/schema` and `nette/utils`. The versions installed here all cap PHP at 8.5.
+Composer is a separate question. `laravel/framework` 12.x requires `"php": "^8.2"`, and under Composer's rules that range includes 8.6. So Composer won't stop you from running Laravel 12 on PHP 8.6, even though Laravel doesn't list it. On Laravel 13, your other packages may still block 8.6. On this site, which runs Laravel 13.49, `composer why-not php 8.6.1` listed one package, `brianium/paratest` 7.20.0. Version 7.31.0 of that package allows 8.6.
 
 Check that your host or Docker base image offers PHP 8.6 before you plan a production switch. The official `php:8.6-cli` image was on Docker Hub on release day.
 
 ## If you're still on PHP 8.2, should you jump to 8.6?
 
-No. Move to a PHP version that Laravel lists first.
+No. Move to PHP 8.5 first, or to PHP 8.4 if your app runs Laravel 11.
 
-PHP 8.2 gets security fixes until 31 December 2026. Laravel 13 needs PHP 8.3 or later and lists up to 8.5, so for now the target is 8.4 or 8.5. PHP 8.4 gets security fixes until 31 December 2028, and 8.5 until 31 December 2029. From either one, you can move to 8.6 later, once Laravel lists it. My [PHP 8.2 end of life article](/articles/php-8-2-end-of-life-laravel) covers the checks and the upgrade.
+PHP 8.2 reached end of life on 31 December 2026 and gets no more security fixes. Laravel 13 is the only Laravel version that lists 8.6, and it needs PHP 8.3 or later. So an app on PHP 8.2 runs Laravel 12 or older, and Laravel 12 stops at PHP 8.5. PHP 8.4 gets security fixes until 31 December 2028, and 8.5 until 31 December 2029. Once you're on one of those, you can upgrade to Laravel 13, then move to 8.6. My [PHP 8.2 end of life article](/articles/php-8-2-end-of-life-laravel) covers the checks and the upgrade.
 
 ## What's new in PHP 8.6 that you'll actually use in Laravel?
 
@@ -244,7 +244,7 @@ Work through these steps in order before you upgrade a Laravel app to PHP 8.6:
 
 1. Check that your host or Docker base image offers PHP 8.6.
 2. Check the [Laravel support table](https://laravel.com/docs/13.x/releases#support-policy) for your Laravel version. If it doesn't list 8.6, test on staging, and leave production where it is.
-3. If a Laravel release adds 8.6 support, update to that release.
+3. If you're on Laravel 12 or older, upgrade to Laravel 13. If you're on Laravel 13, update to its latest release.
 4. Run `composer why-not php 8.6.0`. Each package it lists has a PHP constraint that excludes 8.6. Update or replace each one. `composer prohibits` is the same command.
 5. Run your test suite on PHP 8.6 in CI or in a staging image, with deprecations reported. PHPUnit's `--display-deprecations` option lists them.
 6. If your `composer.json` sets `config.platform.php`, raise it to 8.6. Then switch production.
@@ -276,10 +276,10 @@ code, and don't deploy, until I've read the report.
 
 ## Should you upgrade production yet?
 
-Not yet, for most Laravel apps:
+Yes, if you run Laravel 13, your packages allow 8.6 and your tests pass on it. Otherwise, not yet:
 
-- If Laravel doesn't list 8.6 for your version, don't upgrade production. Test on staging.
-- If you're on PHP 8.2, upgrade to 8.4 or 8.5 first. The [PHP 8.2 end of life article](/articles/php-8-2-end-of-life-laravel) covers how.
-- If you're on 8.4 or 8.5, Laravel lists 8.6, your packages allow it and your tests pass, plan the upgrade. You don't need to do it on release day.
+- If you're on Laravel 12 or older, Laravel doesn't list 8.6 for your version. Upgrade to Laravel 13 before you move production.
+- If you're on PHP 8.2, upgrade to 8.5 first, or to 8.4 on Laravel 11. The [PHP 8.2 end of life article](/articles/php-8-2-end-of-life-laravel) covers how.
+- If you're on Laravel 13 and a package still blocks 8.6, stay on PHP 8.4 or 8.5 until it's updated. Both still get security fixes.
 
 If packages block the upgrade and you need someone to do the work, that's part of my [app rescue](/services/app-rescue) service. If you want another developer on your team for the upgrade, I [join teams as a remote contractor](/services/laravel-php-contractor), in whatever language or framework your team uses.

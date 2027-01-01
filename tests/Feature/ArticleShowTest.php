@@ -26,7 +26,7 @@ it('opens the PHP 8.6 article with the Laravel support answer', function () {
     $this->get('/articles/php-8-6-laravel')
         ->assertOk()
         ->assertSeeInOrder([
-            'No Laravel version supports PHP 8.6 yet.',
+            'Laravel 13 supports PHP 8.6.',
             'Is PHP 8.6 out, and does Laravel support it yet?',
         ], escape: false);
 });

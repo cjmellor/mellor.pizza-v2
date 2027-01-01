@@ -20,14 +20,14 @@ This is Laravel's PHP version compatibility table, from [Laravel's support polic
 | 10      | 8.1 to 8.3             | 6 August 2024    | 4 February 2025      |
 | 11      | 8.2 to 8.4             | 3 September 2025 | 12 March 2026        |
 | 12      | 8.2 to 8.5             | 13 August 2026   | 24 February 2027     |
-| 13      | 8.3 to 8.5             | Q3 2027          | 17 March 2028        |
+| 13      | 8.3 to 8.6             | Q3 2027          | 17 March 2028        |
 
 This is what each row means for an app on PHP 8.2:
 
 - **Laravel 10.** The newest PHP you can reach is 8.3. Laravel 10 no longer gets security fixes, so upgrade the framework first.
 - **Laravel 11.** You can move to PHP 8.4. Laravel 11 stopped getting security fixes on 12 March 2026, so plan the move to Laravel 12 as well.
 - **Laravel 12.** You can go straight to PHP 8.5 without changing Laravel. Laravel 12 gets security fixes until 24 February 2027.
-- **Laravel 13.** Laravel 13 needs PHP 8.3 or newer, so an app on Laravel 13 is already off PHP 8.2. PHP 8.5 is the newest version Laravel lists for it.
+- **Laravel 13.** Laravel 13 needs PHP 8.3 or newer, so an app on Laravel 13 is already off PHP 8.2. PHP 8.6 is the newest version Laravel lists for it.
 
 PHP's own support dates, from [php.net](https://www.php.net/supported-versions.php):
 
@@ -38,15 +38,15 @@ PHP's own support dates, from [php.net](https://www.php.net/supported-versions.p
 | 8.4        | 31 December 2026     | 31 December 2028       |
 | 8.5        | 31 December 2027     | 31 December 2029       |
 
-I checked these versions and dates on 7 December 2026, and the PHP dates again on 1 January 2027.
+I checked these versions and dates on 1 January 2027.
 
 ## Which PHP version should I upgrade my Laravel app to?
 
-Pick the newest PHP version that your Laravel version and every package support. For most apps that leave PHP 8.2, that's PHP 8.5 on Laravel 12 or 13, or PHP 8.4 on Laravel 11.
+Pick the newest PHP version that your Laravel version and every package support. For most apps that leave PHP 8.2, that's PHP 8.5 on Laravel 12, or PHP 8.4 on Laravel 11.
 
 PHP 8.5 gets security fixes until 31 December 2029, a year longer than PHP 8.4. Active support for PHP 8.4 ended on 31 December 2026, so it now gets security fixes only. On Laravel 12, the PHP version for most apps is 8.5.
 
-PHP 8.6 came out on 19 November 2026, but Laravel 13 doesn't list it yet. Wait for Laravel to list it before you move production. My [PHP 8.6 for Laravel article](/articles/php-8-6-laravel) covers what to check first.
+PHP 8.6 came out on 19 November 2026. Laravel 13 lists it, but Laravel 12 doesn't. To get there from PHP 8.2, move to PHP 8.5 first, then upgrade to Laravel 13, then move to 8.6. My [PHP 8.6 for Laravel article](/articles/php-8-6-laravel) covers what to check first.
 
 ## Do I have to upgrade Laravel to upgrade PHP?
 
@@ -174,7 +174,7 @@ composer show laravel/framework
 
 Use the compatibility table to pick the newest PHP version that your Laravel version supports.
 
-For most apps, that's PHP 8.5 on Laravel 12 or 13, or PHP 8.4 on Laravel 11. On Laravel 10, upgrade Laravel first.
+That's PHP 8.6 on Laravel 13, PHP 8.5 on Laravel 12, or PHP 8.4 on Laravel 11. On Laravel 10, upgrade Laravel first. The commands in this guide use 8.5, so change the version if your target is different.
 
 ### 3. Check what Composer blocks
 
@@ -332,7 +332,7 @@ Yes. The [PHP patch and upgrade check](/app-security-review#php-patch-check) giv
 
 ## Sources
 
-I checked every version, date and command on this page on 7 December 2026, and the PHP support dates again on 1 January 2027, against these sources:
+I checked every version, date and command on this page on 7 December 2026, and the PHP and Laravel support tables again on 1 January 2027, against these sources:
 
 - [PHP supported versions](https://www.php.net/supported-versions.php) on php.net
 - php.net's migration guides for [PHP 8.3](https://www.php.net/manual/en/migration83.php), [PHP 8.4](https://www.php.net/manual/en/migration84.php) and [PHP 8.5](https://www.php.net/manual/en/migration85.php)
